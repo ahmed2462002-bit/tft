@@ -266,6 +266,14 @@
   .aicon-inline.rar-S{border-color:#b9c0c8}
   .aicon-inline.rar-G{border-color:#dca868}
   .aicon-inline.rar-P{border-color:#b07fe8}
+  /* how a champion is unlocked */
+  .ulcard{padding:12px 14px}
+  .ulcard p{margin:0; font-size:var(--fs-13); color:var(--ink-2); line-height:1.55}
+  .ulcard b{color:var(--acc-ink); font-weight:650}
+  .ulcard .ulcond{display:block; margin-top:6px; color:var(--ink); font-weight:600}
+  .gc .ulg{grid-column:1 / -1; display:block; width:0; min-width:100%; margin-top:1px;
+    font-size:8.5px; letter-spacing:.02em; color:var(--crimson-2);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .aug .top{align-items:center}
   .aug .anm{line-height:1.3}
   /* three ranked comps per augment */
@@ -1261,6 +1269,51 @@ const CURVE = [
 const XPT = [["2 to 3","2"],["3 to 4","6"],["4 to 5","10"],["5 to 6","20"],["6 to 7","36"],["7 to 8","60"],["8 to 9","68"],["9 to 10","68"]];
 const ODDS = [["4","55%","30%","15%","0%","0%"],["5","45%","33%","20%","2%","0%"],["6","30%","40%","25%","5%","0%"],["7","16%","30%","43%","10%","1%"],["8","15%","20%","32%","30%","3%"],["9","10%","17%","25%","33%","15%"]];
 
+/* ---------- how each champion is unlocked ----------
+   Set 19 writes the condition into the champion's own ability text after "Unlock:".
+   Nothing here is inferred: a champion either carries that line or it does not. */
+const CHAMP_UNLOCK = {};
+(function(){
+  Object.keys(D.champs).forEach(n=>{
+    const t = String(((D.champs[n] || {}).ab || {}).text || "");
+    const k = t.indexOf("Unlock:");
+    if(k >= 0) CHAMP_UNLOCK[n] = t.slice(k + 7).trim();
+  });
+})();
+
+/* The first level a cost tier can appear in the shop. 4- and 5-cost come straight from
+   the page's own odds table; 1 to 3 cost are the standard curve, which that table starts
+   above. */
+const SHOP_FIRST = (function(){
+  function firstLevel(cost){
+    for(let i=0;i<ODDS.length;i++){
+      if(parseFloat(ODDS[i][cost]) > 0) return +ODDS[i][0];
+    }
+    return 9;
+  }
+  return {1:1, 2:3, 3:4, 4:firstLevel(4), 5:firstLevel(5)};
+})();
+
+/* Plain words for a raw unlock condition: same facts, readable sentence. */
+function unlockWords(raw){
+  let t = String(raw || "").trim().replace(/\s+/g, " ");
+  t = t.replace(/\.(?=[A-Z])/g, ". ");                 // two sentences run together
+  t = t.replace(/^Field in combat:\s*/i, "In combat, ");
+  t = t.replace(/Level (\d+)\s*\+\s*Have\s+/i, "at level $1, with ");
+  t = t.replace(/Level (\d+)\s*\+\s*/i, "at level $1 with ");
+  t = t.replace(/\+Lose\b/, "+ or lose");               // Rakan has two paths
+  t = t.replace(/\s*\+\s*/g, " and ");
+  t = t.replace(/\s+/g, " ").trim();
+  if(t.endsWith(".")) t = t.slice(0, -1);
+  return t;
+}
+
+/* A glance-sized version of the condition for the champion grid. */
+function unlockShort(raw){
+  const m = String(raw || "").match(/Level (\d+)/i);
+  return m ? ("level " + m[1]) : "special";
+}
+
 const AUG_IX = {};
 /* Every augment name, longest first, so "Booster Pack++" wins over "Booster Pack+". */
 const AUG_NAMES = AUGS.map(a=>a[0]).sort((x,y)=>y.length-x.length);
@@ -1475,6 +1528,7 @@ function renderChamps(){
       ${pk?`<i class="pk" aria-hidden="true" title="${PK_WORD[pk.d]}"><u></u></i>`:""}
       <span>${esc(c.n.replace(" (TD)",""))}</span>
       <span class="cost">${c.cost}G</span>
+      ${CHAMP_UNLOCK[c.n]?`<span class="ulg" title="${esc(unlockWords(CHAMP_UNLOCK[c.n]))}">Unlock: ${esc(unlockShort(CHAMP_UNLOCK[c.n]))}</span>`:""}
     </button>`;
   }).join("") || `<p class="hint">Nothing matches that.</p>`;
 }
@@ -1516,7 +1570,11 @@ function renderChamp(n){
     </div>
     <p class="note">${esc(s.games||"?")} games in the sample, ${esc(s.win||"?")} of them won. Diamond+ boards, last seven days, patch 19.2, read from TFT Codex on 23 Dec 2026 at 19:25 UTC. MetaTFT does not publish a per-champion number this app can read - its data API refuses outside requests - so these are TFT Codex's numbers, labelled as such.</p>
     ${(()=>{const bs=c.bs||{};const rows=[["Health","Health"],["Attack damage","Attack"],["Armor","Armor"],["Magic resist","Magic res"],["Attack speed","Atk speed"],["Range","Range"],["Mana","Mana"]].filter(([k])=>bs[k]!==undefined);return rows.length?`<h2>Base stats</h2><div class="statgrid small">${rows.map(([k,l])=>`<div><b>${esc(bs[k])}</b><em>${l}</em></div>`).join("")}</div>`:"";})()}
-    ${c.ab&&c.ab.text?`<h2>Ability${c.ab.name?" · "+esc(c.ab.name):""}</h2><div class="card"><p class="note" style="margin:0">${esc(c.ab.text)}</p></div>`:""}
+    <h2>How it unlocks</h2>
+    <div class="card ulcard">${CHAMP_UNLOCK[n]
+      ? `<p><b>Not a plain shop unit.</b> It only appears once this is met:<span class="ulcond">${esc(unlockWords(CHAMP_UNLOCK[n]))}</span></p>`
+      : `<p><b>Ordinary shop unit.</b> A ${c.cost}-cost, so it is bought from the shop at the levels that cost is offered, the first at level ${SHOP_FIRST[c.cost]||1}. Nothing else unlocks it.</p>`}</div>
+    ${c.ab&&c.ab.text?`<h2>Ability${c.ab.name?" · "+esc(c.ab.name):""}</h2><div class="card"><p class="note" style="margin:0">${esc(String(c.ab.text).split("Unlock:")[0].trim())}</p></div>`:""}
     <h2>Items it wants</h2>
     <div class="card" style="padding:0">${bis||`<p class="note" style="padding:12px">No item sample for this champion.</p>`}</div>
     <h2>In these comps</h2>

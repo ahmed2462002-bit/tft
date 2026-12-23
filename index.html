@@ -608,6 +608,22 @@ main{padding-bottom:var(--s6)}
 .pchg.adj{border-color:var(--acc-line); background:linear-gradient(180deg, rgba(211,177,115,.12), rgba(211,177,115,.03))}
 .pchg.adj b{color:var(--acc-ink)}
 .pchg.none p{color:var(--faint)}
+/* patch marks on item rows and trait cards, the same language as the champion grid */
+.irow.pk-buff{background:linear-gradient(90deg, rgba(143,214,176,.10), transparent 62%)}
+.irow.pk-nerf{background:linear-gradient(90deg, rgba(240,160,148,.10), transparent 62%)}
+.irow.pk-adj{background:linear-gradient(90deg, rgba(211,177,115,.10), transparent 62%)}
+.pkbadge{flex:none; width:21px; height:21px; border-radius:7px; display:flex; align-items:center;
+  justify-content:center; font-size:9.5px; font-weight:700; line-height:1; border:1px solid transparent}
+.pkbadge.buff{border-color:rgba(143,214,176,.35)}
+.pkbadge.nerf{border-color:rgba(240,160,148,.33)}
+.pkbadge.adj{border-color:rgba(211,177,115,.36)}
+.pkbadge.buff{color:#8fd6b0; background:rgba(16,34,26,.94)}
+.pkbadge.nerf{color:#f0a094; background:rgba(38,20,18,.94)}
+.pkbadge.adj{color:var(--acc); background:rgba(34,28,16,.94)}
+.card.pk-buff{border-color:rgba(143,214,176,.30)}
+.card.pk-nerf{border-color:rgba(240,160,148,.28)}
+.card.pk-adj{border-color:rgba(211,177,115,.34)}
+.card .pchg{margin:10px 0 0}
 .mnote{font-size:11.5px; color:var(--faint); line-height:1.65; margin:14px 2px 2px}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -790,6 +806,13 @@ h2::after{content:""; flex:1; height:1px;
       <button data-f="Emblem" onclick="setItemFilter('Emblem')">Emblems</button>
       <button data-f="Radiant" onclick="setItemFilter('Radiant')">Radiant</button>
     </div>
+    <div class="ctrls" id="itpk">
+      <button class="on" data-p="all" onclick="setItPk('all')">All</button>
+      <button data-p="buff" onclick="setItPk('buff')">Buffed</button>
+      <button data-p="nerf" onclick="setItPk('nerf')">Nerfed</button>
+      <button data-p="adj" onclick="setItPk('adj')">Adjusted</button>
+    </div>
+    <p class="pklegend" id="itpklegend"></p>
     <div class="stamprow"><div></div><span class="count" id="itemcount"></span></div>
     <div id="itemlist"></div>
     <p class="note">Item text and recipes: TFT Codex's item pages, read from Riot's game data on 23 December 2026. "Other" items - the ones that are not crafted, an artifact, an emblem or radiant - are not shown; they are map props and quest items, not things you build.</p>
@@ -799,9 +822,18 @@ h2::after{content:""; flex:1; height:1px;
     <h1>Traits</h1>
     <p class="lede">Every trait with its breakpoint ladder and the average placement of boards that reached each rung. Under each one: the comps on this page that run it, with the count they reach.</p>
     <input id="tq" class="search" placeholder="Search trait" oninput="renderTraits()">
+    <div class="ctrls" id="trpk">
+      <button class="on" data-p="all" onclick="setTrPk('all')">All</button>
+      <button data-p="buff" onclick="setTrPk('buff')">Buffed</button>
+      <button data-p="nerf" onclick="setTrPk('nerf')">Nerfed</button>
+      <button data-p="adj" onclick="setTrPk('adj')">Adjusted</button>
+    </div>
+    <p class="pklegend" id="trpklegend"></p>
     <div id="traitslist"></div>
     <p class="note">Breakpoints and their average placements: TFT Codex's trait pages, Diamond+ boards, patch 19.2, read 23 December 2026. A rung in gold is a prismatic breakpoint. The comp counts are counted from each comp's board on this page, not copied from a guide.</p>
   </section>
+
+  <section id="screen-item" class="screen"><div id="itembody"></div></section>
 
   <section id="screen-patch" class="screen">
     <h1>Patch notes</h1>
@@ -908,6 +940,36 @@ const PATCHCHG = {
   "Annie":          {d:"nerf", p:"19.2b", c:"Shield 325/375/525 AP to 300/350/475 AP."}
 };
 
+/* Items, artifacts and radiant items Riot changed in 19.2, line for line from its own
+   notes of 15 December 2026. The 19.2b update of 18 December changed no item at all.
+   Counts cross-checked against TFT Ninja's 19.2 rundown: 4 crafted items, 6 artifacts,
+   1 radiant. No emblem changed in either patch. */
+const PATCHIT = {
+  "Adaptive Helm":       {d:"buff", p:"19.2", c:"Resist bonus 30 to 35, and the radiant resist bonus 80 to 85."},
+  "Dragon's Claw":       {d:"buff", p:"19.2", c:"Max Health ratio 6% to 9%."},
+  "Nashor's Tooth":      {d:"buff", p:"19.2", c:"Attack speed 10% to 15%."},
+  "Steadfast Heart":     {d:"buff", p:"19.2", c:"Health 250 to 300."},
+  "Radiant Adaptive Helm":{d:"buff", p:"19.2", c:"Radiant resist bonus 80 to 85. Riot lists it under Adaptive Helm."},
+  "Blighting Jewel":     {d:"nerf", p:"19.2", c:"Magic resist reduction 3 to 2."},
+  "Lich Bane":           {d:"nerf", p:"19.2", c:"Damage 200/200/300/400/500/600/600/600 to 175/175/275/375/475/575/575/575."},
+  "The Indomitable":     {d:"adj",  p:"19.2", c:"Tooltip now says Unique, one per champion. No stat changed."},
+  "Forbidden Idol":      {d:"buff", p:"19.2", c:"Shield converted to max Health 40% to 50%."},
+  "Rapid Firecannon":    {d:"buff", p:"19.2", c:"Damage amp 5% to 8%."},
+  "Seeker's Armguard":   {d:"buff", p:"19.2", c:"Armor and magic resist 10 to 15, omnivamp 20 to 25."}
+};
+
+/* Traits Riot changed in 19.2. Same source, same patch; 19.2b changed none. */
+const PATCHTR = {
+  "Arcanist":     {d:"buff", p:"19.2", c:"(6) teamwide AP 30% to 35%, and (6) Arcanist AP 75% to 80%."},
+  "Heartsteel":   {d:"buff", p:"19.2", c:"(7) enhanced effect +120% to +140%."},
+  "Hitmaker":     {d:"buff", p:"19.2", c:"(4) Big Shot attack damage 40% to 45%."},
+  "True Damage":  {d:"buff", p:"19.2", c:"B-Side penalty on a loss 20% to 10%, bling per loss 20 to 22, and a B-Side win after the prismatic quest no longer drains bling."},
+  "Classical":    {d:"adj",  p:"19.2", c:"(4) heal 10% to 8%, (6) damage amp 35% to 38%."},
+  "Illbeats":     {d:"adj",  p:"19.2", c:"Gold chance 0-18% to 0-24%, but gold per kill 2 to 1 from stage 4 and 3/4/6 to 2 from stage 6."},
+  "Ionic Spark":  {d:"adj",  p:"19.2", c:"Prismatic fan waves now ramp up over combat, and a fix makes them ignore 50% magic resist."},
+  "Jazz":         {d:"adj",  p:"19.2", c:"(4) reworked: Jazz champions now get 50% more of the bonus."}
+};
+
 const ICON_U = D.icons.u, ICON_I = D.icons.i;
 
 /* ---------- the patch stamp ----------
@@ -964,6 +1026,7 @@ function route(){
   }
   if(h.indexOf("ch/")===0){ const n=h.slice(3); if(D.champs[n]){ renderChamp(n); show("champ"); return; } }
   if(h==="champs"){ renderChamps(); show("champs"); return; }
+  if(h.indexOf("i/")===0){ const n=decodeURIComponent(h.slice(2)); if(D.items[n]){ renderItemDetail(n); show("item"); return; } }
   if(h==="items"){ renderItems(); show("items"); return; }
   if(h==="traits"){ renderTraits(); show("traits"); return; }
   if(h==="patch"){ renderPatch(); show("patch"); return; }
@@ -1486,7 +1549,7 @@ document.getElementById("augfine").textContent = AUGS.length + " of the patch's 
 document.getElementById("augstamp").innerHTML = stampHTML();
 document.getElementById("lvlstamp").innerHTML = stampHTML();
 
-const NAVMAP = {list:"comps", comps:"comps", detail:"comps", champs:"champs", champ:"champs",
+const NAVMAP = {list:"comps", comps:"comps", detail:"comps", champs:"champs", champ:"champs", item:"items",
   items:"items", traits:"traits", augments:"more", leveling:"more", mine:"more", patch:"more", tools:"more"};
 function openSheet(){ document.getElementById("sheet").classList.add("on"); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("on"); }
@@ -1593,16 +1656,41 @@ function renderChamp(n){
 }
 
 /* ================= items ================= */
-let itemFilter = "Craftable";
+let itemFilter = "Craftable", itPk = "all";
 function setItemFilter(k){
   itemFilter = k;
   document.querySelectorAll("#itemseg button").forEach(b=>b.classList.toggle("on", b.dataset.f===k));
   renderItems();
 }
+function setItPk(k){
+  itPk = k;
+  document.querySelectorAll("#itpk button").forEach(b=>b.classList.toggle("on", b.dataset.p===k));
+  renderItems();
+}
+/* One patch block, used by items, artifacts, emblems and traits alike. */
+function patchBlock(pk, what){
+  if(pk) return `<div class="pchg ${pk.d}"><span class="tag">Patch ${pk.p}</span>`
+    + `<b>${PK_MARK[pk.d]} ${PK_WORD[pk.d]}</b><p>${esc(pk.c)}</p></div>`;
+  return `<div class="pchg none"><span class="tag">Patch ${D.patch}</span>`
+    + `<p>Riot did not change this ${what} in 19.2 or 19.2b.</p></div>`;
+}
+const IT_WORD = {Craftable:"item", Artifact:"artifact", Emblem:"emblem", Radiant:"radiant item", Other:"item"};
+function openItem(n){ go('i/'+encodeURIComponent(n)); }
 function renderItems(){
   const q = (document.getElementById("iq").value||"").trim().toLowerCase();
   const all = Object.values(D.items).filter(it=> itemFilter==="All" ? true : it.k===itemFilter)
-    .filter(it=> !q || (it.n+" "+(it.d||"")).toLowerCase().includes(q));
+    .filter(it=> !q || (it.n+" "+(it.d||"")).toLowerCase().includes(q))
+    .filter(it=> itPk==="all" || (PATCHIT[it.n] && PATCHIT[it.n].d===itPk));
+  const cnt = {buff:0, nerf:0, adj:0};
+  Object.values(D.items).filter(it=> itemFilter==="All" ? true : it.k===itemFilter)
+    .forEach(it=>{ const p = PATCHIT[it.n]; if(p) cnt[p.d]++; });
+  const total = cnt.buff + cnt.nerf + cnt.adj;
+  const word = IT_WORD[itemFilter] || "item";
+  const leg = document.getElementById("itpklegend");
+  if(leg) leg.innerHTML = total
+    ? `<span class="u">${PK_MARK.buff} ${cnt.buff} buffed</span> · <span class="d">${PK_MARK.nerf} ${cnt.nerf} nerfed</span> · <span class="a">${PK_MARK.adj} ${cnt.adj} adjusted</span>. `
+      + `Riot's 19.2 notes of 15 Dec; the 19.2b update of 18 Dec changed no ${word}. Tap any ${word} to read the change.`
+    : `<b>No ${word} changed in 19.2 or 19.2b.</b> Riot's 19.2 notes of 15 Dec and the 19.2b update of 18 Dec are both silent on ${word}s, so nothing here carries a patch mark.`;
   let out = "";
   if(itemFilter==="Craftable"){
     const groups = {};
@@ -1620,35 +1708,79 @@ function renderItems(){
     out = all.sort((a,b)=>a.n.localeCompare(b.n)).map(itemRow).join("");
     out = out ? `<div class="card" style="padding:0">${out}</div>` : "";
   }
-  document.getElementById("itemcount").textContent = all.length + " items";
+  document.getElementById("itemcount").textContent = all.length + " " + word
+    + (all.length===1 ? "" : (word==="radiant item" ? "s" : "s"));
   document.getElementById("itemlist").innerHTML = out || `<p class="hint">Nothing matches that.</p>`;
 }
 function itemRow(it){
   const st=(it.st||[]).map(([k,v])=>`<span class="bp">${esc(k)} <b>${esc(v)}</b></span>`).join(" ");
   const rec=(it.rec&&it.rec.length)?`<small>${esc(it.rec.join(" + "))}</small>`:"";
-  return `<div class="irow">
+  const pk = PATCHIT[it.n];
+  return `<div class="irow${pk?(" pk-"+pk.d):""}" data-n="${esc(it.n)}" onclick="openItem(this.dataset.n)">
     <img src="${iconI(it.n)}" alt="">
     <span class="it-b"><b>${esc(it.n)}</b>${st?`<div class="bps">${st}</div>`:""}${it.d?`<small>${esc(it.d)}</small>`:""}${rec}</span>
+    ${pk?`<span class="pkbadge ${pk.d}" title="${PK_WORD[pk.d]}">${PK_MARK[pk.d]}</span>`:""}
   </div>`;
 }
 
+function renderItemDetail(n){
+  const it = D.items[n];
+  if(!it) return;
+  const pk = PATCHIT[n];
+  const kind = IT_WORD[it.k] || "item";
+  const st = (it.st||[]).map(([k,v])=>`<span class="bp">${esc(k)} <b>${esc(v)}</b></span>`).join(" ");
+  const rec = (it.rec&&it.rec.length)?`<p class="note">Built from ${esc(it.rec.join(" + "))}.</p>`:"";
+  const base = it.k==="Radiant" ? n.replace(/^Radiant /,"") : null;
+  const basePk = base && PATCHIT[base] ? PATCHIT[base] : null;
+  document.getElementById("itembody").innerHTML = `
+    <button class="dback" onclick="go('items')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Items</button>
+    <div class="chhead">
+      <img src="${iconI(n)}" alt="">
+      <div><div class="costbig">${esc(kind[0].toUpperCase()+kind.slice(1))}</div><h1>${esc(n)}</h1></div>
+    </div>
+    ${st?`<div class="bps" style="margin:0 0 10px">${st}</div>`:""}
+    ${it.d?`<div class="card"><p style="margin:0">${esc(it.d)}</p></div>`:""}
+    ${rec}
+    ${patchBlock(pk, kind)}
+    ${(!pk && basePk)?`<p class="note">Its base item, ${esc(base)}, changed in ${basePk.p}: ${esc(basePk.c)} Riot lists the change on the base item, not on the radiant copy.</p>`:""}
+    <p class="note">Item text and recipe: TFT Codex's item pages, read from Riot's game data on 23 December 2026. Patch line: Riot's 19.2 notes of 15 December 2026 and the 19.2b update of 18 December.</p>
+  `;
+}
+
 /* ================= traits ================= */
+let trPk = "all";
+function setTrPk(k){
+  trPk = k;
+  document.querySelectorAll("#trpk button").forEach(b=>b.classList.toggle("on", b.dataset.p===k));
+  renderTraits();
+}
 function renderTraits(){
   const q=(document.getElementById("tq").value||"").trim().toLowerCase();
+  const cnt = {buff:0, nerf:0, adj:0};
+  Object.values(D.tr).forEach(t=>{ const p = PATCHTR[t.n]; if(p) cnt[p.d]++; });
+  const leg = document.getElementById("trpklegend");
+  if(leg) leg.innerHTML = `<span class="u">${PK_MARK.buff} ${cnt.buff} buffed</span> · `
+    + `<span class="d">${PK_MARK.nerf} ${cnt.nerf} nerfed</span> · `
+    + `<span class="a">${PK_MARK.adj} ${cnt.adj} adjusted</span>. `
+    + `Riot's 19.2 notes of 15 Dec; the 19.2b update of 18 Dec changed no trait. Every trait below carries its own line.`;
   const rows = Object.values(D.tr).filter(t=> !q || t.n.toLowerCase().includes(q))
+    .filter(t=> trPk==="all" || (PATCHTR[t.n] && PATCHTR[t.n].d===trPk))
     .sort((a,b)=>a.n.localeCompare(b.n));
   document.getElementById("traitslist").innerHTML = rows.map(t=>{
     const ic=(D.icons.t&&D.icons.t[t.n])||"";
     const bps=(t.bps||[]).map(b=>`<span class="bp${b.rare?" rare":""}">${b.n} <b>${b.avg}</b></span>`).join("");
     const comps = D.comps.map((c,i)=>({c,i})).filter(({c})=>(c.tr||[]).some(x=>x.n===t.n));
     const cl = comps.map(({c,i})=>`<button class="chip" style="font-size:11px" onclick="openComp(${i})"><b style="color:var(--acc-ink)">${(c.tr.find(x=>x.n===t.n)||{}).c}</b> ${esc(c.name)}</button>`).join("");
-    return `<div class="card">
+    const pk = PATCHTR[t.n];
+    return `<div class="card${pk?(" pk-"+pk.d):""}">
       <div class="irow" style="padding:0 0 8px; border:0">
         ${ic?`<img src="${ic}" alt="" style="width:30px;height:30px">`:""}
         <span class="it-b"><b style="font-family:var(--serif);font-size:15px">${esc(t.n)}</b>
         <div class="bps">${bps||"<span class='bp'>unique · always on</span>"}</div></span>
+        ${pk?`<span class="pkbadge ${pk.d}" title="${PK_WORD[pk.d]}">${PK_MARK[pk.d]}</span>`:""}
       </div>
-      ${comps.length?`<div class="chips">${cl}</div>`:`<p class="note">None of the fifteen comps here runs it.</p>`}
+      ${patchBlock(pk, "trait")}
+      ${comps.length?`<p class="note" style="margin:0 0 6px">${comps.length} of the fifteen comps here run it.</p><div class="chips">${cl}</div>`:`<p class="note">None of the fifteen comps here runs it.</p>`}
     </div>`;
   }).join("") || `<p class="hint">Nothing matches that.</p>`;
 }

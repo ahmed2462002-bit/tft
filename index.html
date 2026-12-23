@@ -486,6 +486,19 @@ h2{letter-spacing:.16em; font-size:10px; color:var(--acc)}
 .ctrls button{background:var(--surf); border:1px solid var(--line); color:var(--ink-2); border-radius:var(--r-p);
   padding:10px 14px; min-height:40px; font:600 12px/1 inherit; transition:all .16s var(--ease)}
 .ctrls button.on{background:linear-gradient(180deg, rgba(211,177,115,.2), rgba(211,177,115,.07)); color:var(--acc-ink); border-color:var(--acc-line)}
+.ctrls.grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctrls.grid4 button{padding:10px 0; width:100%}
+.ctrls.cols{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr)}
+.ctrls.cols button{padding:10px 0; width:100%}
+.flds{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 var(--s3)}
+.fld label{display:block; font-size:9.5px; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--acc); font-weight:700; margin:0 0 6px}
+.num{width:100%; min-height:44px; background:var(--surf-2); border:1px solid var(--line);
+  color:var(--ink); border-radius:var(--r-2); padding:10px 12px;
+  font:700 16px/1.2 inherit; font-variant-numeric:tabular-nums}
+.num:focus{outline:none; border-color:var(--acc-line); background:var(--surf-3)}
+.kv b.ok{color:#a9d9c2}
+.kv b.short{color:#e2a79d}
 .odds{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:12px}
 .odds th{font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:6px 4px; text-align:right}
 .odds th:first-child{text-align:left}
@@ -717,7 +730,7 @@ main{padding-bottom:var(--s6)}
 
   <section id="screen-tools" class="screen">
     <h1>Utilities</h1>
-    <p class="lede">The three numbers you want mid-game: XP to the next level, gold to get there, and the shop odds at the level you are on.</p>
+    <p class="lede">XP to the next level, what that level costs in gold, and the shop odds at the level you are on. XP is sold in blocks: 4 gold buys 4 XP, so every price here is in blocks of 4.</p>
     <div id="toolsbody"></div>
     <p class="note">XP table and shop odds are the same data the Leveling tab uses, from the same source, so the two cannot drift apart.</p>
   </section>
@@ -1241,7 +1254,7 @@ const COMP_AUGS = {"0":["Caretaker's Ally","Rolling For Days","Booster Box","Epi
 const COMP_PLAN = {"0":{"t":"r2","want":8,"label":"2-cost reroll into 8","note":"Ashe, Lulu and Annie are 2-costs; 8 finishes Juggernaut."},"1":{"t":"f8","want":9,"label":"Fast 8 into 9","note":"Jhin is a 4-cost, but Vladimir is a 5-cost: 9 is the cap."},"2":{"t":"r2b","want":7,"label":"2-cost reroll into 7","note":"Qiyana is a 2-cost: roll at 6, then 7 for the 3-costs and Graves."},"3":{"t":"r3","want":7,"label":"3-cost reroll","note":"Draven is a 3-cost: 7 is the roll level and the board."},"4":{"t":"f8","want":9,"label":"Fast 8 into 9","note":"Level 8 unlocks Mordekaiser and finds the 4-cost frontline; 9 is for the 5-costs."},"5":{"t":"f8","want":9,"label":"Fast 8 into 9","note":"Kayle, Mel and Yorick are 4-costs; 9 adds Zeri."},"6":{"t":"r2","want":8,"label":"2-cost reroll into 8","note":"Roll at 6 for Jax, Seraphine and Nasus; 8 adds Leona and K'Sante."},"7":{"t":"f8","want":9,"label":"Fast 8 into 9","note":"Jinx is a 4-cost; 9 adds the second caster set."},"8":{"t":"r3","want":7,"label":"3-cost reroll","note":"Viego and Amumu are 3-costs: 7 is the roll level."},"9":{"t":"f8","want":9,"label":"Fast 8 into 9","note":"Ahri is a 4-cost; 9 is where the 5-costs join."},"10":{"t":"r3","want":7,"label":"3-cost reroll","note":"Malzahar is a 3-cost: 7 is the roll level."},"11":{"t":"f8b","want":9,"label":"Fast 9 with a roll at 8","note":"Vayne and Zac unlock at 7; 8 rolls for the four 4-costs, 9 adds Pyke and Twisted Fate."},"12":{"t":"r3b","want":8,"label":"3-cost reroll into 8","note":"Senna is a 3-cost; 8 adds Akali and Xayah."},"13":{"t":"f9","want":9,"label":"Fast 9","note":"Four 5-costs: Xayah, Janna, Lee Sin and Dr. Mundo."},"14":{"t":"f8","want":8,"label":"Fast 8","note":"Aurora is a 4-cost: 8 is the board."}};;
 
 const CURVE = [
-  ["2-1","4","anything","Level only if the board can win. If it can't, hold and reach the 10, 20 and 30 interest steps."],
+  ["2-1","4","-","Level only if the board can win. If it can't, hold and reach the 10, 20 and 30 interest steps."],
   ["2-5","5","20+","Level if you went 4 at 2-1 and are still streaking."],
   ["3-2","6","30-40","Level right after the second augment. Skipped stage 2? You reach 5 free here and buy straight to 6."],
   ["3-5","7","30 (40 if losing)","Level if you keep that much gold, otherwise 3-7. Do not roll at 7 on a 4-cost board."],
@@ -1295,7 +1308,7 @@ function renderAugs(){
 
 function renderLeveling(){
   const curve = CURVE.map(([r,l,g,d])=>`<div class="cstep">
-      <div class="chead"><span class="cround">${esc(r)}</span><span class="clevel"><i>level</i>${esc(l)}</span><span class="cgold"><i>gold after</i>${esc(g)}</span></div>
+      <div class="chead"><span class="cround">${esc(r)}</span><span class="clevel"><i>level</i>${esc(l)}</span><span class="cgold"><i>gold kept</i>${esc(g)}</span></div>
       <p class="ctext">${esc(d)}</p>
     </div>`).join("");
   const xp = XPT.map(([l,x])=>`<tr><td class="rnd">${l}</td><td><b>${x}</b> XP</td></tr>`).join("");
@@ -1315,7 +1328,7 @@ function renderLeveling(){
   document.getElementById("lvlbody").innerHTML = `
     <h2>The standard curve</h2>
     <div class="card curve">${curve}</div>
-    <p class="fine">The gold column is where the guides agree, not a rule. Mobalytics' standard guide wants about 40 gold left after the 3-5 level, its leveling guide says about 30, and TFT Ninja says 30 (40 if you are losing). Hold 30 to 40 and you are inside all three.</p>
+    <p class="fine"><b>Gold kept</b> is the gold you still have after taking that level, not what the level costs. The price is on the Utilities tab: 4 gold buys 4 XP, so a level costs 4 gold for every 4 XP it needs. The numbers in the gold column are where the guides agree, not a rule. Mobalytics' standard guide wants about 40 gold left after the 3-5 level, its leveling guide says about 30, and TFT Ninja says 30 (40 if you are losing). Hold 30 to 40 and you are inside all three.</p>
 
     <h2>XP and shop odds</h2>
     <div class="tblwrap"><table class="tbl small">
@@ -1594,7 +1607,7 @@ function renderPatch(){
 }
 
 /* ================= utilities ================= */
-let tLevel = 7, tFrom = 7, tTo = 9;
+let tLevel = 7, tFrom = 7, tTo = 9, cXp = 0, cGold = 0;
 function setT(k,v){
   if(k==="level") tLevel=v;
   if(k==="from") tFrom=v;
@@ -1609,32 +1622,92 @@ function xpFor(from,to){
   }
   return total;
 }
+/* XP is only sold in blocks: 4 gold buys 4 XP, so n XP costs 4 * ceil(n/4). */
+function blocks(n){ return n>0 ? Math.ceil(n/4) : 0; }
+function price(n){ return blocks(n)*4; }
+function levelAfterGold(lvl, xp, gold){
+  let l=lvl, cur=xp, g=gold, guard=0;
+  while(g>=4 && l<10 && guard++<500){
+    g-=4; cur+=4;
+    let n;
+    while(l<10 && (n=xpFor(l,l+1))>0 && cur>=n){ cur-=n; l++; }
+  }
+  return {level:l, xp:cur, gold:g};
+}
+function calcGold(){
+  const xi=document.getElementById("cin-xp"), gi=document.getElementById("cin-gold");
+  if(xi) cXp = Math.max(0, Math.min(999, parseInt(xi.value,10)||0));
+  if(gi) cGold = Math.max(0, Math.min(999, parseInt(gi.value,10)||0));
+  const out = document.getElementById("calcOut");
+  if(out) out.innerHTML = calcHTML();
+}
+function calcHTML(){
+  const need = xpFor(tLevel, tLevel+1);
+  const capped = cXp > need-1;
+  const onBar = Math.min(cXp, Math.max(0, need-1));
+  const remain = Math.max(0, need-onBar);
+  const b = blocks(remain), cost = price(remain);
+  const rounds = Math.ceil(remain/2);
+  const covered = cGold >= cost;
+  const after = levelAfterGold(tLevel, onBar, cGold);
+  return `
+      <div class="kv"><span>XP still needed for ${tLevel} → ${tLevel+1}</span><b>${remain} XP</b></div>
+      <div class="kv"><span>That XP in 4-gold blocks</span><b>${b} × 4 = ${cost} gold</b></div>
+      <div class="kv"><span>Your ${cGold} gold covers it?</span><b class="${covered?"ok":"short"}">${covered?`yes, ${cGold-cost} gold left over`:`no, ${cost-cGold} gold short`}</b></div>
+      <div class="kv"><span>Rounds on free XP alone</span><b>${rounds}</b></div>
+      <div class="kv"><span>Spending all ${cGold} gold reaches</span><b>level ${after.level}</b></div>
+      <div class="kv"><span>XP left on the bar after that</span><b>${after.xp} XP</b></div>
+      <div class="kv"><span>Gold left after buying</span><b>${after.gold} gold</b></div>
+      ${after.level>=10?`<p class="note">Level 10 is the cap, so gold spent past it buys nothing.</p>`:""}
+      ${capped?`<p class="note">More XP on the bar than this level costs means you have already levelled: pick the level above.</p>`:""}`;
+}
 function renderTools(){
   const lvBtns = [2,3,4,5,6,7,8,9].map(l=>`<button class="${tLevel===l?"on":""}" onclick="setT('level',${l})">${l}</button>`).join("");
   const need = xpFor(tLevel, tLevel+1);
   const rounds = Math.ceil(need/2);
+  const b = blocks(need), cost = price(need);
+  const priceNote = cost===need
+    ? `XP is only sold in blocks of 4 gold for 4 XP, so ${need} XP is ${b} purchase${b===1?"":"s"} and ${cost} gold.`
+    : `XP is only sold in blocks of 4 gold for 4 XP, so ${need} XP costs ${b} purchase${b===1?"":"s"} and ${cost} gold, not ${need}. The extra XP carries into the next level.`;
   const fromBtns = [4,5,6,7,8].map(l=>`<button class="${tFrom===l?"on":""}" onclick="setT('from',${l})">${l}</button>`).join("");
   const toBtns = [5,6,7,8,9,10].map(l=>`<button class="${tTo===l?"on":""}" onclick="setT('to',${l})">${l}</button>`).join("");
   const total = tTo>tFrom ? xpFor(tFrom,tTo) : 0;
+  const tb = blocks(total), tcost = price(total);
+  const jumpGold = total ? `${tb} × 4 = ${tcost} gold` : "-";
   const oddsRows = ODDS.map(([l,a,b,c,d,e])=>`<tr class="${+l===tLevel?"hi":""}"><td>${l}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td><td>${e}</td></tr>`).join("");
   document.getElementById("toolsbody").innerHTML = `
-    <h2>XP to the next level</h2>
+    <h2>Price of the next level</h2>
     <div class="card">
-      <div class="ctrls">${lvBtns}</div>
+      <p class="trlab">Your level</p>
+      <div class="ctrls grid4">${lvBtns}</div>
       <div class="kv"><span>${tLevel} → ${tLevel+1} needs</span><b>${need} XP</b></div>
-      <div class="kv"><span>Bought with gold (4 XP for 4 gold)</span><b>${need} gold</b></div>
-      <div class="kv"><span>Rounds at 2 free XP a round</span><b>${rounds}</b></div>
-      <p class="note">Buying XP is 4 gold for 4 XP, so one XP costs one gold. You also get 2 XP free every round, which is why the round count is the cheaper route if you can wait.</p>
+      <div class="kv"><span>Bought in 4-gold blocks</span><b>${b} × 4 gold</b></div>
+      <div class="kv"><span>Price of the level</span><b>${cost} gold</b></div>
+      <div class="kv"><span>Rounds on free XP alone</span><b>${rounds}</b></div>
+      <p class="note">${priceNote} 2 free XP every round is the other route.</p>
     </div>
-    <h2>Gold to level</h2>
+
+    <h2>Your gold, mid-game</h2>
     <div class="card">
-      <p class="trlab">From</p><div class="ctrls">${fromBtns}</div>
-      <p class="trlab">To</p><div class="ctrls">${toBtns}</div>
-      <div class="kv"><span>XP needed</span><b>${total||"-"} XP</b></div>
-      <div class="kv"><span>All of it with gold</span><b>${total||"-"} gold</b></div>
+      <div class="flds">
+        <div class="fld"><label>XP on the bar</label><input class="num" id="cin-xp" type="number" inputmode="numeric" min="0" max="999" value="${cXp}" oninput="calcGold()"></div>
+        <div class="fld"><label>Gold you have</label><input class="num" id="cin-gold" type="number" inputmode="numeric" min="0" max="999" value="${cGold}" oninput="calcGold()"></div>
+      </div>
+      <div id="calcOut">${calcHTML()}</div>
+      <p class="note">The level is the one picked above (${tLevel}). Gold buys 4 XP at a time, so the price rounds up to the next block and the spare XP carries.</p>
+    </div>
+
+    <h2>Price of a jump</h2>
+    <div class="card">
+      <p class="trlab">From</p><div class="ctrls cols">${fromBtns}</div>
+      <p class="trlab">To</p><div class="ctrls cols">${toBtns}</div>
+      <div class="kv"><span>XP from ${tFrom} to ${tTo}</span><b>${total||"-"} XP</b></div>
+      <div class="kv"><span>That XP in 4-gold blocks</span><b>${jumpGold}</b></div>
       <div class="kv"><span>Rounds on free XP alone</span><b>${total?Math.ceil(total/2):"-"}</b></div>
       ${tTo<=tFrom?`<p class="note">Pick a target above the level you are on.</p>`:""}
+      <p class="note">Every number on this screen is a price. The Leveling tab's gold column is the other thing: the gold you still hold after taking that level, not what it costs.</p>
     </div>
+
     <h2>Shop odds</h2>
     <div class="card" style="padding:8px 10px">
       <table class="odds">
@@ -1645,7 +1718,6 @@ function renderTools(){
     </div>
   `;
 }
-
 renderList(); renderChips(); renderAugs(); renderLeveling(); route();
 </script>
 

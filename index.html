@@ -256,6 +256,16 @@
   /* in-game augment art */
   .aug .aicon{width:40px; height:40px; flex:none; border-radius:11px; border:1px solid var(--line-2);
     background:var(--surf-2); box-shadow:0 1px 0 rgba(255,255,255,.05) inset; display:block}
+  /* the rarity reads off the ring: silver, gold, prismatic */
+  .aicon.rar-S{border-color:#b9c0c8}
+  .aicon.rar-G{border-color:#dca868}
+  .aicon.rar-P{border-color:#b07fe8; box-shadow:0 0 10px -3px rgba(176,127,232,.9)}
+  .aicon.sm{width:34px; height:34px; border-radius:9px; margin-top:1px}
+  .aicon-inline{width:18px; height:18px; border-radius:5px; border:1px solid var(--line-2);
+    background:var(--surf-2); vertical-align:-4px; margin:0 5px 0 0; display:inline-block}
+  .aicon-inline.rar-S{border-color:#b9c0c8}
+  .aicon-inline.rar-G{border-color:#dca868}
+  .aicon-inline.rar-P{border-color:#b07fe8}
   .aug .top{align-items:center}
   .aug .anm{line-height:1.3}
   /* three ranked comps per augment */
@@ -1057,8 +1067,8 @@ function renderDetail(i){
       <div class="code" id="code">${esc(c.code)}</div>
       <button class="copy" id="copybtn" onclick="copyCode()">Copy</button>
     </div>
-    ${c.codeNote?`<p class="fine">${esc(c.codeNote)}</p>`:""}
-    <p class="fine">${esc(c.note)}</p>
+    ${c.codeNote?`<p class="fine">${augInline(c.codeNote)}</p>`:""}
+    <p class="fine">${augInline(c.note)}</p>
     <p class="fine">Positions are the standard shape for this comp, placed by rule (tftcodex): Riot records no positions, so they are not measured boards. The enemy half is not shown because no source publishes one.</p>
     <p class="fine">${esc(c.src)}</p>`;
   sizeBoard();
@@ -1252,6 +1262,30 @@ const XPT = [["2 to 3","2"],["3 to 4","6"],["4 to 5","10"],["5 to 6","20"],["6 t
 const ODDS = [["4","55%","30%","15%","0%","0%"],["5","45%","33%","20%","2%","0%"],["6","30%","40%","25%","5%","0%"],["7","16%","30%","43%","10%","1%"],["8","15%","20%","32%","30%","3%"],["9","10%","17%","25%","33%","15%"]];
 
 const AUG_IX = {};
+/* Every augment name, longest first, so "Booster Pack++" wins over "Booster Pack+". */
+const AUG_NAMES = AUGS.map(a=>a[0]).sort((x,y)=>y.length-x.length);
+const AUG_RAR = {};
+AUGS.forEach(a=>{ AUG_RAR[a[0]] = a[1]; });
+const AUG_RE = new RegExp("(" + AUG_NAMES.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")", "g");
+
+/* Text with the in-game icon in front of any augment it names. */
+function augInline(text){
+  if(text === null || text === undefined) return "";
+  const t = String(text);
+  let out = "", last = 0, m;
+  AUG_RE.lastIndex = 0;
+  while((m = AUG_RE.exec(t)) !== null){
+    out += esc(t.slice(last, m.index));
+    const n = m[1];
+    const src = AUGICON[n];
+    const rar = AUG_RAR[n] || "";
+    out += (src ? `<img class="aicon-inline rar-${rar}" src="${src}" alt="" loading="lazy">` : "")
+         + esc(n);
+    last = m.index + n.length;
+  }
+  out += esc(t.slice(last));
+  return out;
+}
 AUGS.forEach((a,i)=>{ AUG_IX[a[0]] = i; });
 let augFilter = "all";
 
@@ -1282,11 +1316,11 @@ function renderAugs(){
     const picks = AUGPICK[a[0]] || fitsFor(a[0]).map(i=>[i,"fits this comp's units"]);
     const note = AUGNOTE[a[0]] || "";
     out += `<div class="aug">
-      <div class="top"><img class="aicon" src="${AUGICON[a[0]]||""}" alt="" loading="lazy"><span class="tier ${a[2]}">${a[2]}</span><span class="anm">${esc(a[0])}</span><span class="rar">${RAR[a[1]]}</span></div>
-      <p>${esc(a[3])}</p>
+      <div class="top"><img class="aicon rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" loading="lazy"><span class="tier ${a[2]}">${a[2]}</span><span class="anm">${esc(a[0])}</span><span class="rar">${RAR[a[1]]}</span></div>
+      <p>${augInline(a[3])}</p>
       ${a[4]?`<p class="shift">Shifts levels: ${esc(a[4])}</p>`:""}
-      ${picks.length?`<div class="picks">${picks.map(([ci,why],k)=>`<button class="pk" onclick="openComp(${ci})"><i>${k+1}</i><span><b>${esc(D.comps[ci].name)}</b><em>${esc(why)}</em></span></button>`).join("")}</div>`:""}
-      ${note?`<p class="pknote">${esc(note)}</p>`:""}
+      ${picks.length?`<div class="picks">${picks.map(([ci,why],k)=>`<button class="pk" onclick="openComp(${ci})"><i>${k+1}</i><span><b>${esc(D.comps[ci].name)}</b><em>${augInline(why)}</em></span></button>`).join("")}</div>`:""}
+      ${note?`<p class="pknote">${augInline(note)}</p>`:""}
     </div>`;
   });
   document.getElementById("auglist").innerHTML = out || `<p class="hint">Nothing in that filter.</p>`;
@@ -1308,8 +1342,9 @@ function renderLeveling(){
     </button>`;
   }).join("");
   const econ = AUGS.filter(a=>a[4]).map(a=>`<div class="arow">
+      <img class="aicon sm rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" loading="lazy">
       <span class="tier ${a[2]}">${a[2]}</span>
-      <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${esc(a[4])}</em></span>
+      <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${augInline(a[4])}</em></span>
     </div>`).join("");
   document.getElementById("lvlbody").innerHTML = `
     <h2>The standard curve</h2>
@@ -1341,8 +1376,9 @@ function compAugHTML(i){
   if(!list.length) return "";
   return `<h2>Augments for this comp</h2>
     <div class="card alist">${list.map(a=>`<div class="arow">
+      <img class="aicon sm rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" loading="lazy">
       <span class="tier ${a[2]}">${a[2]}</span>
-      <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${esc(a[3])}</em></span>
+      <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${augInline(a[3])}</em></span>
     </div>`).join("")}</div>
     <p class="fine">S first, then A: the tier list's order, not measured win rates. The full list and where the grades come from are on the Augments tab.</p>`;
 }

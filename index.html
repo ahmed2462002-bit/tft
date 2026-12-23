@@ -107,6 +107,57 @@
   .miss{display:flex; gap:4px; margin-top:6px; flex-wrap:wrap}
   .miss img{width:20px; height:20px; border-radius:4px; opacity:.45; filter:grayscale(1)}
   .hint{color:var(--muted); font-size:13px; margin:6px 0 0}
+  nav button{font-size:12.5px; padding:11px 2px; letter-spacing:.01em}
+  .lede{font-size:13.5px; color:#c2cbd2; margin:0 0 12px; line-height:1.45}
+  .seg{display:flex; gap:6px; margin:0 0 14px}
+  .seg button{flex:1; background:var(--panel); border:1px solid var(--line); color:var(--muted);
+    border-radius:10px; padding:9px 4px; font:600 12px/1 inherit}
+  .seg button.on{background:rgba(115,168,154,.16); border-color:var(--teal); color:#dff0ec}
+  .aug{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:11px 12px; margin-bottom:8px}
+  .aug .top{display:flex; align-items:center; gap:9px}
+  .aug .anm{flex:1; min-width:0; font-size:15px; font-weight:600}
+  .aug .rar{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+    border:1px solid var(--line); border-radius:6px; padding:2px 6px; white-space:nowrap}
+  .aug p{margin:6px 0 0; font-size:12.5px; color:#c6cfd6; line-height:1.4}
+  .aug p.shift{margin-top:5px; font-size:12px; color:var(--sand)}
+  .fits{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+  .fits span{font-size:10.5px; color:#9fc4b9; background:rgba(115,168,154,.12);
+    border:1px solid rgba(115,168,154,.28); border-radius:6px; padding:2px 6px; white-space:nowrap}
+  .fits span.any{color:var(--muted); background:none; border-color:var(--line)}
+  .alist{padding:4px 12px}
+  .arow{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line)}
+  .arow:first-child{border-top:0}
+  .arow .ab{flex:1; min-width:0}
+  .arow .ab b{display:block; font-size:14px; font-weight:600}
+  .arow .ab em{font-size:11.5px; font-style:normal; color:var(--muted); margin-top:2px;
+    line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .lvhead{display:flex; align-items:baseline; gap:9px; margin-bottom:9px}
+  .lvhead b{font-size:19px; font-weight:700; color:var(--teal)}
+  .lvhead span{font-size:12px; color:var(--muted)}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line);
+    border-radius:12px; background:var(--panel); margin-top:4px}
+  table.tbl{width:100%; border-collapse:collapse; font-size:12px}
+  table.tbl th{font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+    text-align:left; padding:8px 9px; border-bottom:1px solid var(--line); font-weight:700; white-space:nowrap}
+  table.tbl td{padding:8px 9px; border-bottom:1px solid var(--line); vertical-align:top; color:#d6dde2; line-height:1.35}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td b{color:var(--ink); font-weight:700}
+  table.tbl td.rnd{white-space:nowrap; color:var(--sand); font-weight:600}
+  table.tbl td.gld{white-space:nowrap; color:var(--muted)}
+  table.tbl.small{font-size:11.5px}
+  table.tbl.small th{padding:6px 8px}
+  table.tbl.small td{padding:7px 8px}
+  .opn{padding:4px 12px}
+  .ostep{display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--line)}
+  .ostep:first-child{border-top:0}
+  .ostep .ol{flex:none; width:66px; font-size:11.5px; font-weight:700; color:var(--sand); letter-spacing:.02em}
+  .ostep .ot{flex:1; min-width:0; font-size:12.5px; color:#c6cfd6; line-height:1.4}
+  .tips{padding:6px 12px}
+  .tip{display:flex; gap:9px; padding:8px 0; border-top:1px solid var(--line); font-size:12.5px; color:#c6cfd6; line-height:1.4}
+  .tip:first-child{border-top:0}
+  .tip .dot{flex:none; width:5px; height:5px; border-radius:50%; background:var(--teal); margin-top:6px}
+  .rd{font-style:normal; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); border:1px solid var(--line); border-radius:5px; padding:1px 5px; white-space:nowrap}
   footer{max-width:620px; margin:26px auto 0; padding:0 14px; color:#6b757e; font-size:11.5px; line-height:1.6}
   .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:var(--teal-d);
     color:#fff; padding:10px 16px; border-radius:20px; font-size:13.5px; font-weight:600;
@@ -125,6 +176,8 @@
   <div class="brand"><b>TFT Set 19</b><span>patch 19.2b · data 23 Dec 2026</span></div>
   <nav>
     <button id="tab-list" class="on" onclick="location.hash=''">Comps</button>
+    <button id="tab-aug" onclick="location.hash='augments'">Augments</button>
+    <button id="tab-lvl" onclick="location.hash='leveling'">Leveling</button>
     <button id="tab-mine" onclick="location.hash='mine'">My board</button>
   </nav>
 </header>
@@ -138,6 +191,26 @@
   <section id="screen-detail" class="screen">
     <button class="back" onclick="history.length>1?history.back():location.hash=''">‹ Comps</button>
     <div id="detail"></div>
+  </section>
+
+  <section id="screen-augments" class="screen">
+    <h1>Best augments</h1>
+    <p class="lede">Patch 19.2b, S and A tier, split by rarity. Offered at 2-1, 3-2 and 4-2. Grades are the tier-list editors' judgment: Riot publishes no augment win rates, average placements or pick rates, so nothing here is a measured win rate.</p>
+    <div class="seg" id="augfilter">
+      <button class="on" data-f="all" onclick="setAugFilter('all')">All</button>
+      <button data-f="S" onclick="setAugFilter('S')">S tier</button>
+      <button data-f="A" onclick="setAugFilter('A')">A tier</button>
+      <button data-f="econ" onclick="setAugFilter('econ')">Econ</button>
+    </div>
+    <div id="auglist"></div>
+    <p class="fine" id="augfine"></p>
+  </section>
+
+  <section id="screen-leveling" class="screen">
+    <h1>When to level</h1>
+    <p class="lede">2 XP free every round, 4 XP for 4 gold. Level 8 costs 60 XP and level 9 costs 68, so most of the decision is gold, not timing.</p>
+    <div id="lvlbody"></div>
+    <p class="fine">Standard timings from Mobalytics' leveling guide and standard leveling guide (both updated 21 Dec 2026) and TFT Ninja's when-to-level (8 Nov 2026), read for Set 19. Riot publishes no leveling curve or win rates, so these are the guides' consensus rounds, not measured results.</p>
   </section>
 
   <section id="screen-mine" class="screen">
@@ -157,6 +230,8 @@
   Comp averages and top 4 rates: TFT Ninja / Hex &amp; Roll sample, Diamond+ ranked, patch 19.2b, ~1.1M boards.
   Items: OP.GG, TFT Codex, ApexTFT. Team codes: tft.build, 20 Dec 2026.
   Positioning: tftcodex, placed by rule - each comp's detail screen says what that means.
+  Augments: grades from PivotTFT's tier list, patch 19.2b, updated 23 Dec 2026; effects from Riot's game data via PivotTFT. Riot publishes no augment win rates.
+  Leveling: Mobalytics leveling and standard leveling guides, updated 21 Dec 2026; TFT Ninja when-to-level, 8 Nov 2026.
 </footer>
 <div class="toast" id="toast">Copied</div>
 
@@ -178,8 +253,12 @@ const iconI = n => ICON_I[n] || "";
 function show(where){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
   document.getElementById("screen-"+where).classList.add("on");
-  document.getElementById("tab-list").classList.toggle("on", where!=="mine");
-  document.getElementById("tab-mine").classList.toggle("on", where==="mine");
+  const tabs = {list:"tab-list", augments:"tab-aug", leveling:"tab-lvl", mine:"tab-mine"};
+  const cur = tabs[where] || "tab-list";
+  Object.keys(tabs).forEach(k=>{
+    const el = document.getElementById(tabs[k]);
+    if(el) el.classList.toggle("on", tabs[k]===cur);
+  });
   window.scrollTo(0,0);
 }
 
@@ -190,6 +269,8 @@ function route(){
     if(D.comps[i]){ renderDetail(i); show("detail"); fitDetail(); return; }
   }
   if(h==="mine"){ show("mine"); return; }
+  if(h==="augments"){ show("augments"); return; }
+  if(h==="leveling"){ show("leveling"); return; }
   show("list");
 }
 
@@ -269,6 +350,10 @@ function renderDetail(i){
     <p class="why">${esc(c.why)}</p>
     <h2>Items</h2>
     <div class="card">${builds}</div>
+    ${typeof compOpenerHTML==="function"?compOpenerHTML(i):""}
+    ${typeof compLevelHTML==="function"?compLevelHTML(i):""}
+    ${typeof compAugHTML==="function"?compAugHTML(i):""}
+    ${typeof compTipsHTML==="function"?compTipsHTML(i):""}
     <h2>Team planner code</h2>
     <div class="codewrap">
       <div class="code" id="code">${esc(c.code)}</div>
@@ -351,6 +436,381 @@ function renderResults(){
 renderList(); renderChips(); route();
 window.addEventListener("hashchange", route);
 window.addEventListener("resize", fitDetail);
+</script>
+<script>
+/* ---------- augments and leveling (added 23 Dec 2026) ---------- */
+const RAR = {S:"Silver", G:"Gold", P:"Prismatic"};
+const AUGS = [
+["Baron's Lair","P","S","A random tank item; after 8 seconds of combat your team gains 4% AD and AP every second.",null],
+["Booster Pack+","G","S","18 gold of champions, a 4-cost included.",null],
+["Booster Pack++","G","S","26 gold of champions, a 5-cost included.",null],
+["Branching Out","S","S","A random emblem: a trait step for any board, or a pointer to a comp.",null],
+["Branching Out+","S","S","A random emblem and a Reforger.",null],
+["Epic Rolldown","G","S","A big batch of free rerolls when you reach level 8.","Cheaper 4-1 level 8: less gold has to be banked before the roll-down works."],
+["Frontline Foundation","G","S","A 2-star 1-cost tank and its class Emblem.",null],
+["Latent Forge","S","S","An Artifact Anvil after eight fights.",null],
+["Level Up!","P","S","8 XP now, and extra XP every time you buy it.","Every level lands a round or two early: 7 on 3-2, 8 on 4-1, and 9 on 5-1 is realistic."],
+["Magic Roll","G","S","Three dice for rewards: on average a lot of value.",null],
+["Portable Forge","G","S","Choose one of four Artifacts.",null],
+["Rolling For Days","S","S","10 free rerolls.",null],
+["Spreading Roots","G","S","An emblem now and another after three fights.",null],
+["Spreading Roots+","G","S","Two emblems and gold now.",null],
+["Tactician's Kitchen","P","S","An emblem now and a Tactician's Cape later for an extra unit.",null],
+["The Trait Tree","P","S","Three random emblems and gold.",null],
+["The Trait Tree+","P","S","Three emblems, a Reforger and gold.",null],
+["Pentakill Prismatic Tour","P","A","The Pentakill Prismatic Quest, three Pentakill units, a chest and gold.",null],
+["Pentakill Prismatic Tour+","P","A","The quest, three Pentakill units, components and gold.",null],
+["K/DA Prismatic Tour","P","A","The K/DA Prismatic Quest, three K/DA units, duplicators and gold.",null],
+["K/DA Prismatic Tour+","P","A","The quest, three K/DA units, a duplicator and 8 rerolls.",null],
+["Ionic Spark Prismatic Tour","P","A","The Ionic Spark Prismatic Quest, three units, a chest and gold.",null],
+["Ionic Spark Prismatic Tour+","P","A","The quest, three units, 2 components and 10 gold.",null],
+["Hitmaker Crown","P","A","A Hitmaker Emblem, an Infinity Edge, a Senna and a Lucian.",null],
+["The Immortal Journey","P","A","A Xayah, a Spear of Shojin and gold.",null],
+["Band of Thieves II","P","A","Two Thief's Gloves now, a third after five fights.",null],
+["Booster Box","P","A","Packs of champions now and at the next two stages.",null],
+["Commerce Core","P","A","16 free rerolls now and 3 every round for the rest of the game.",null],
+["Prismatic Ticket","P","A","Rerolls often refund themselves.",null],
+["One Buff Two Buff","P","A","A Red Buff, a Blue Buff and a Champion Duplicator.",null],
+["Invested++","P","A","45 gold, and a reroll every 10 gold above 50.","The 50-gold rule becomes a reroll engine: hold 60 to 80 through stage 3."],
+["Shopping Spree","P","A","Free rerolls every time you level up, plus gold.","Levels are worth more: take the 4-1 level 8 with less gold banked."],
+["Bodyguard Training","G","A","Armor and Magic Resist for every unit, growing with your level.",null],
+["Booster Pack","G","A","12 gold of champions, a 3-cost included.",null],
+["Knowledge Download II","G","A","30 XP.","Two levels of XP: 7 on 3-2, 8 on 4-1."],
+["Patient Study","G","A","XP after every fight, more after a loss.","Pays best on a loss streak: 7 on 3-2, 8 on 4-1."],
+["Slammin'+","G","A","Gold and XP now, then XP while your bench holds no items.","An early 6 and 7: keep the bench empty."],
+["Capital Gains II","G","A","A bigger payout on 3-3 from your interest.","The 3-3 payout is the gold for the 4-1 level 8."],
+["Gain 28 Gold","G","A","28 gold, no strings.","Funds 8 on 4-1 with gold left to roll."],
+["Money Hungry","G","A","Gold now and at every stage.","About a level's worth of gold by stage 4."],
+["Late Game Scaling","G","A","XP every combat round and stats for your 5-costs.","The Fast 9 line: 9 on 5-1 with gold to roll."],
+["Duo Queue","G","A","Two 5-costs and two components.",null],
+["Legion Of Threes","G","A","An emblem, Health and attack speed for 3-costs and emblem holders.",null],
+["Running Wild","G","A","Temporary items and Health for two K/DA units each fight, plus a Neeko and a Lillia.",null],
+["Jeweled Lotus","G","A","Team crit chance, for AP carries holding a Jeweled Gauntlet.",null],
+["Dig on This","G","A","Bigger Jazz bonuses and two Jazz units.",null],
+["Forever Burning Brighter","G","A","Damage for Ionic Spark units that grows with fan gifts, plus three Ionic Spark units.",null],
+["Light up the Sky","G","A","Damage to the healthiest enemies that grows with Ionic Spark units.",null],
+["Our Hearts Aligned","G","A","Shields for Ionic Spark units as they spend mana, plus three Ionic Spark units.",null],
+["Caretaker's Ally","S","A","A 2-cost now and a copy of it at each level.",null],
+["Champ Delivery++","S","A","Three 4-costs now and three more later.",null],
+["4/4 Time","S","A","4 gold, 4 Health, 4 rerolls and a random 4-cost in 4 rounds.","A little gold and a free 4-cost: helps the 4-1 level 8."],
+["Quick Streaks","S","A","Win and loss streaks build twice as fast, plus gold.","Streak gold arrives sooner: 8 on 4-1 is realistic."],
+["Knowledge Download","S","A","20 XP.","One level of XP: 7 on 3-2."],
+["Late Game Specialist","S","A","27 gold when you reach level 9.","The payoff is at 9, so it pushes the Fast 9 line."],
+["Missed Connections","S","A","A copy of every 1-cost.",null],
+["Pandora's Bench","S","A","Units on your right bench slots reroll each round.",null],
+["Patience Is A Virtue","S","A","Rerolls now, and a free reroll after rounds you don't buy.",null],
+["Marksman Apprentice","S","A","A Recurve Bow now and a B.F. Sword later.",null],
+["Carve a Path","S","A","A B.F. Sword now and two more later.",null]
+];
+
+const PLANS = {
+  f8:[["2-1","4","level only with a board that wins"],["2-5","5","if you went 4 at 2-1"],["3-2","6","after the second augment"],["3-5","7","keep 30g (40 if losing), else 3-7"],["4-1","8","level and roll for the carry"],["5-1+","9","once carry and tank are 2-star"]],
+  f9:[["2-1","4","level only with a board that wins"],["3-2","6","after the second augment"],["3-5","7","keep 30g, else 3-7"],["4-1","8","level, but hold the gold: no roll-down"],["5-1","9","roll for the 5-costs"]],
+  r2:[["2-1","4","only with a board that wins"],["2-5","5","if you went 4 at 2-1"],["3-2","6","level and roll for the 2-costs"],["3-7","7","level once the carry is close"],["4-2","8","finish the trait at 8"]],
+  r2b:[["2-1","4","only with a board that wins"],["3-2","6","level and roll for the 2-costs"],["3-7","7","level for the 3-costs, keep rolling"],["3-star","8","level once the carry is 3-star"]],
+  r3:[["2-1","4","only with a board that wins"],["3-2","6","level, do not roll yet"],["3-7","7","level with 50g, then roll for the 3-cost"],["3-star","8","level for the last trait unit"]],
+  r1:[["2-1","4","no XP: roll 4 times for the Seraphine unlock"],["3-2","5","slow roll above 50g for the 1-costs"],["4-1","6","level and roll for the 2-costs"],["4-2","7","level and roll for Evelynn"]],
+  r3b:[["2-1","4","only with a board that wins"],["3-2","6","level, do not roll yet"],["3-7","7","level with 50g, then roll for the 3-cost"],["4-2","8","add the 5-cost and the 4-cost"]]
+};
+
+const COMP_AUGS = {
+  0:["Level Up!","Booster Pack++","Pentakill Prismatic Tour","Pentakill Prismatic Tour+","The Trait Tree","Duo Queue"],
+  1:["Bodyguard Training","Caretaker's Ally","Booster Box","Rolling For Days","Commerce Core","Frontline Foundation"],
+  2:["Rolling For Days","Commerce Core","Caretaker's Ally","Booster Box","Prismatic Ticket","Band of Thieves II"],
+  3:["Caretaker's Ally","Rolling For Days","Booster Box","Epic Rolldown","Booster Pack+","Branching Out"],
+  4:["Legion Of Threes","Rolling For Days","Booster Box","Commerce Core","Carve a Path","Marksman Apprentice"],
+  5:["K/DA Prismatic Tour","K/DA Prismatic Tour+","Running Wild","Jeweled Lotus","Caretaker's Ally","Commerce Core"],
+  6:["Level Up!","Booster Pack++","The Trait Tree","Pentakill Prismatic Tour","Duo Queue","Epic Rolldown"],
+  7:["Booster Pack+","Epic Rolldown","Portable Forge","Latent Forge","Spreading Roots","Frontline Foundation"],
+  8:["Carve a Path","Booster Pack+","Level Up!","The Trait Tree","Duo Queue","Dig on This"],
+  9:["The Immortal Journey","Hitmaker Crown","Level Up!","Booster Pack++","Duo Queue","Portable Forge"],
+  10:["Legion Of Threes","Rolling For Days","Booster Box","Commerce Core","Frontline Foundation","Band of Thieves II"],
+  11:["Commerce Core","Legion Of Threes","Rolling For Days","Jeweled Lotus","Booster Box","Prismatic Ticket"],
+  12:["Ionic Spark Prismatic Tour","Ionic Spark Prismatic Tour+","Forever Burning Brighter","Light up the Sky","Level Up!","Booster Pack++"],
+  13:["Dig on This","K/DA Prismatic Tour","One Buff Two Buff","Jeweled Lotus","Level Up!","Booster Pack++"],
+  14:["Hitmaker Crown","Legion Of Threes","Rolling For Days","Booster Box","Commerce Core","Epic Rolldown"]
+};
+
+const COMP_PLAN = {
+  0:{t:"f8", want:9, label:"Fast 8 into 9", note:"Level 8 unlocks Mordekaiser and finds the 4-cost frontline; 9 is for the 5-costs."},
+  1:{t:"r2", want:8, label:"2-cost reroll into 8", note:"Roll at 6 for Jax, Seraphine and Nasus; 8 adds Leona and K'Sante."},
+  2:{t:"r2b", want:7, label:"2-cost reroll into 7", note:"Qiyana is a 2-cost: roll at 6, then 7 for the 3-costs and Graves."},
+  3:{t:"r2", want:8, label:"2-cost reroll into 8", note:"Ashe, Lulu and Annie are 2-costs; 8 finishes Juggernaut."},
+  4:{t:"r3", want:7, label:"3-cost reroll", note:"Draven is a 3-cost: 7 is the roll level and the board."},
+  5:{t:"r1", want:7, label:"1-cost reroll into 7", note:"The 1-costs finish at 5, Seraphine at 6, Evelynn at 7."},
+  6:{t:"f8", want:9, label:"Fast 8 into 9", note:"Kayle, Mel and Yorick are 4-costs; 9 adds Zeri."},
+  7:{t:"f8", want:8, label:"Fast 8", note:"Aurora is a 4-cost: 8 is the board."},
+  8:{t:"f8", want:9, label:"Fast 8 into 9", note:"Jhin is a 4-cost, but Vladimir is a 5-cost: 9 is the cap."},
+  9:{t:"f9", want:9, label:"Fast 9", note:"Four 5-costs: Xayah, Janna, Lee Sin and Dr. Mundo."},
+  10:{t:"r3", want:7, label:"3-cost reroll", note:"Viego and Amumu are 3-costs: 7 is the roll level."},
+  11:{t:"r3", want:7, label:"3-cost reroll", note:"Malzahar is a 3-cost: 7 is the roll level."},
+  12:{t:"f8", want:9, label:"Fast 8 into 9", note:"Jinx is a 4-cost; 9 adds the second caster set."},
+  13:{t:"f8", want:9, label:"Fast 8 into 9", note:"Ahri is a 4-cost; 9 is where the 5-costs join."},
+  14:{t:"r3b", want:8, label:"3-cost reroll into 8", note:"Senna is a 3-cost; 8 adds Akali and Xayah."}
+};
+
+const CURVE = [
+  ["2-1","4","anything","Level only if the board can win. If it can't, hold and reach the 10, 20 and 30 interest steps."],
+  ["2-5","5","20+","Level if you went 4 at 2-1 and are still streaking."],
+  ["3-2","6","30-40","Level right after the second augment. Skipped stage 2? You reach 5 free here and buy straight to 6."],
+  ["3-5","7","30 (40 if losing)","Level if you keep that much gold, otherwise 3-7. Do not roll at 7 on a 4-cost board."],
+  ["4-1 or 4-2","8","50","Level and roll for the 4-cost carry and tank. 4-1 beats the lobby to contested units; 4-2 shows your last augment first."],
+  ["4-5","8","-","The poor line: level here instead if you could not hold 50 gold by 4-1."],
+  ["5-1 or 5-2","9","60","Fast 9: no roll-down at 8, take stage 4 losses, then roll at 9."]
+];
+const XPT = [["2 to 3","2"],["3 to 4","6"],["4 to 5","10"],["5 to 6","20"],["6 to 7","36"],["7 to 8","60"],["8 to 9","68"],["9 to 10","68"]];
+const ODDS = [["4","55%","30%","15%","0%","0%"],["5","45%","33%","20%","2%","0%"],["6","30%","40%","25%","5%","0%"],["7","16%","30%","43%","10%","1%"],["8","15%","20%","32%","30%","3%"],["9","10%","17%","25%","33%","15%"]];
+
+const AUG_IX = {};
+AUGS.forEach((a,i)=>{ AUG_IX[a[0]] = i; });
+let augFilter = "all";
+
+function augsForComp(ci){
+  return (COMP_AUGS[ci]||[]).map(n=>AUGS[AUG_IX[n]]).filter(Boolean);
+}
+function fitsFor(name){
+  const out = [];
+  Object.keys(COMP_AUGS).forEach(k=>{ if(COMP_AUGS[k].indexOf(name)>=0) out.push(+k); });
+  return out;
+}
+function setAugFilter(f){
+  augFilter = f;
+  document.querySelectorAll("#augfilter button").forEach(b=>b.classList.toggle("on", b.dataset.f===f));
+  renderAugs();
+}
+function renderAugs(){
+  const rows = AUGS.map((a,i)=>({a,i})).filter(({a})=>
+    augFilter==="all" ? true : augFilter==="econ" ? !!a[4] : a[2]===augFilter);
+  const order = {S:0,G:1,P:2};
+  rows.sort((x,y)=> (order[x.a[1]]-order[y.a[1]]) || ((x.a[2]==="S"?0:1)-(y.a[2]==="S"?0:1)) || x.a[0].localeCompare(y.a[0]));
+  let out = "", last = "";
+  rows.forEach(({a})=>{
+    if(a[1]!==last){ out += `<h2>${RAR[a[1]]}</h2>`; last = a[1]; }
+    const fits = fitsFor(a[0]);
+    out += `<div class="aug">
+      <div class="top"><span class="tier ${a[2]}">${a[2]}</span><span class="anm">${esc(a[0])}</span><span class="rar">${RAR[a[1]]}</span></div>
+      <p>${esc(a[3])}</p>
+      ${a[4]?`<p class="shift">Shifts levels: ${esc(a[4])}</p>`:""}
+      <div class="fits">${fits.length?fits.map(i=>`<span>${esc(D.comps[i].name.replace(" Reroll","").replace(" / Amumu",""))}</span>`).join(""):`<span class="any">any board</span>`}</div>
+    </div>`;
+  });
+  document.getElementById("auglist").innerHTML = out || `<p class="hint">Nothing in that filter.</p>`;
+}
+
+function renderLeveling(){
+  const curve = CURVE.map(([r,l,g,d])=>`<tr><td class="rnd">${r}</td><td><b>${l}</b></td><td class="gld">${g}</td><td>${esc(d)}</td></tr>`).join("");
+  const xp = XPT.map(([l,x])=>`<tr><td class="rnd">${l}</td><td><b>${x}</b> XP</td></tr>`).join("");
+  const odds = ODDS.map(([l,a,b,c,d,e])=>`<tr><td class="rnd">${l}</td><td>${a}</td><td>${b}</td><td>${c}</td><td><b>${d}</b></td><td><b>${e}</b></td></tr>`).join("");
+  const comps = D.comps.map((c,i)=>{
+    const p = COMP_PLAN[i]; if(!p) return "";
+    return `<button class="row" onclick="openComp(${i})">
+      <span class="tier ${c.tier}">${c.tier}</span>
+      <span class="nm"><b>${esc(c.name)}</b><em>${esc(p.label)}</em></span>
+      <span class="stat"><b>${p.want}</b><em>LEVEL</em></span>
+    </button>`;
+  }).join("");
+  const econ = AUGS.filter(a=>a[4]).map(a=>`<div class="arow">
+      <span class="tier ${a[2]}">${a[2]}</span>
+      <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${esc(a[4])}</em></span>
+    </div>`).join("");
+  document.getElementById("lvlbody").innerHTML = `
+    <h2>The standard curve</h2>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Round</th><th>Level</th><th>Gold after</th><th>What to do</th></tr></thead>
+      <tbody>${curve}</tbody>
+    </table></div>
+    <p class="fine">The gold column is where the guides agree, not a rule. Mobalytics' standard guide wants about 40 gold left after the 3-5 level, its leveling guide says about 30, and TFT Ninja says 30 (40 if you are losing). Hold 30 to 40 and you are inside all three.</p>
+
+    <h2>XP and shop odds</h2>
+    <div class="tblwrap"><table class="tbl small">
+      <thead><tr><th>Level</th><th>XP to reach it</th></tr></thead>
+      <tbody>${xp}</tbody>
+    </table></div>
+    <p class="fine">2 XP free every round, 4 XP for 4 gold, and 8 to 9 costs 68. Pre-level means buying XP until you are 2 XP short, so the free XP next round levels you and that round's shop uses the better odds. If the Encounter is Cheaper Levels, every level costs 2 XP less.</p>
+    <div class="tblwrap"><table class="tbl small">
+      <thead><tr><th>Level</th><th>1-cost</th><th>2-cost</th><th>3-cost</th><th>4-cost</th><th>5-cost</th></tr></thead>
+      <tbody>${odds}</tbody>
+    </table></div>
+
+    <h2>The level each comp wants</h2>
+    <div id="lvlcomps">${comps}</div>
+    <p class="fine">Level is the board size the comp needs, taken from the comp's own board in this app. Reroll comps stop one level lower and roll there; the detail screen for each comp shows its own rounds.</p>
+
+    <h2>Economy augments that shift the plan</h2>
+    <div class="card alist">${econ}</div>
+    <p class="fine">Every other augment on the Augments tab leaves the curve alone.</p>`;
+}
+
+function compAugHTML(i){
+  const list = augsForComp(i).slice().sort((a,b)=>(a[2]==="S"?0:1)-(b[2]==="S"?0:1));
+  if(!list.length) return "";
+  return `<h2>Augments for this comp</h2>
+    <div class="card alist">${list.map(a=>`<div class="arow">
+      <span class="tier ${a[2]}">${a[2]}</span>
+      <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${esc(a[3])}</em></span>
+    </div>`).join("")}</div>
+    <p class="fine">S first, then A: the tier list's order, not measured win rates. The full list and where the grades come from are on the Augments tab.</p>`;
+}
+
+function compLevelHTML(i){
+  const p = COMP_PLAN[i]; if(!p) return "";
+  const rows = PLANS[p.t].map(([r,l,d])=>`<tr><td class="rnd">${r}</td><td><b>${l}</b></td><td>${esc(d)}</td></tr>`).join("");
+  return `<h2>Leveling</h2>
+    <div class="card">
+      <div class="lvhead"><b>Level ${p.want}</b><span>${esc(p.label)}</span></div>
+      <div class="tblwrap" style="border:0;background:none;margin:0"><table class="tbl small">
+        <thead><tr><th>Round</th><th>Level</th><th>Do</th></tr></thead><tbody>${rows}</tbody>
+      </table></div>
+      <p class="fine">${esc(p.note)}</p>
+    </div>`;
+}
+
+
+
+/* ---------- per-comp opener and tips (added 23 Dec 2026) ---------- */
+const COMP_OPENER = {
+  0:[["2-1","Upgraded Pentakill: Gnar holds the Rageblade, Viego the melee items. No Rageblade opener, take the loss streak."],
+     ["3-2","Hold every Pentakill copy to 2-star: Mordekaiser's unlock counts 9 star levels."],
+     ["4-1","Level 8 and roll for the unlock and the 4-cost frontline."],
+     ["5-1","Once stable, 9 for the 5-costs."]],
+  1:[["2-1","Roll 4 times before the carousel to unlock Seraphine; Jax's best items on him now."],
+     ["3-2","Level 6, roll for the 2-star board, then slow roll above 50g."],
+     ["4-1","Still 6 or 7 while Jax, Seraphine and Nasus finish."],
+     ["4-2","8 for Leona and K'Sante: the 6 Bodyguard finish."]],
+  2:[["2-1","Evelynn can unlock in stage 1 PvE. Early slams, play the A-side win streak; if not, B-side."],
+     ["3-2","Level 6, roll for 2-stars to stabilise, then slow roll above 50g."],
+     ["4-1","Cash out the True Damage reward (400+) and finish the 3-stars."],
+     ["4-2","Push levels for frontline and Renegades; Akali caps the board."]],
+  3:[["2-1","Open on Ziggs 2 with tank items: Annie's items come first. Ashe wants crit and AD, never Rageblade."],
+     ["3-2","Level 6, roll for 2-stars, then slow roll above 50g."],
+     ["4-1","Finish the 3-stars, then push Juggernauts."],
+     ["4-2","8 for the last Juggernaut and the third item set."]],
+  4:[["2-1","Pentakill or Trickshot opener with any upgraded AD units. Level 4 only if the board wins."],
+     ["3-2","Level 6 and add Trickshots and Juggernauts."],
+     ["4-1","Kai'Sa 2, Draven 2 and an upgraded tank, then slow roll for the 3-stars."],
+     ["after 3-star","Push levels for 4 Trickshot."]],
+  5:[["2-1","Roll 4 times before the stage 2 carousel to unlock and field Seraphine; slam on Neeko and Lillia. No XP."],
+     ["3-2","Slow roll above 50g at level 5 for the K/DA 1-costs."],
+     ["4-1","Once the 1-costs are 3-star, level 6 and roll for the 2-costs."],
+     ["4-2","Level 7 and roll for Evelynn 3-star."]],
+  6:[["2-1","Upgraded Pentakill: Gnar or Karthus holds Kayle's items."],
+     ["3-2","More Pentakill and frontline; if ahead, 7 early to unlock Kayle."],
+     ["4-1","Level 8 and roll for 7 Pentakill to unlock Mordekaiser."],
+     ["5-1","Once stable, 9 for the 5-costs."]],
+  7:[["2-1","Upgraded Rock and AP slams on the caster you have; the Rock summon is a free early tank."],
+     ["3-2","Keep adding Rock and frontline; an econ augment helps unlock Pyke."],
+     ["4-1","Level 8 and roll for Aurora 2 and the 3 Rock splash."],
+     ["5-1","9 only for the 5-cost slots."]],
+  8:[["2-1","Classical as early as you can, around Renata and Nasus. Samira holds Jhin's items once 2-star."],
+     ["3-2","Level and add frontline for stall; unlock Thresh mid-stage 3 and itemise him at once."],
+     ["4-1","Level 8 and roll for Jhin and Thresh 2."],
+     ["5-1","9 for Vladimir."]],
+  9:[["2-1","Only angle here with an early Xayah and AD items; otherwise take another line."],
+     ["3-2","Field Xayah as soon as you have her: her damage stacks and the interest pays for Janna."],
+     ["4-1","Level 8, roll until Xayah 2 and Wukong 2, then push 9."],
+     ["5-1","9 for Janna, Lee Sin and Dr. Mundo."]],
+  10:[["2-1","A Viego opener that can win streak: his swords scale with it. Take Sword augments and carousels."],
+     ["3-2","Level 6 and hold every Slayer copy."],
+     ["4-1","Viego 2, Briar 2 and Amumu 2, then econ and slow roll."],
+     ["after 3-star","Push levels; drop 6 Slayer at 7 only on an econ 5-cost highroll."]],
+  11:[["2-1","A Malzahar opener that can win streak. The line is Rod hungry: Rod augments and carousels."],
+     ["3-2","Add Prodigy and frontline; finish Malzahar's items by end of stage."],
+     ["3-5","If very rich, level 7 early on 3-5 and roll for upgrades."],
+     ["4-1","Malzahar 2 and a 2-star tank, then slow roll for the 3-stars."]],
+  12:[["2-1","Open on the Ionic Spark units you have; Aurora holds Jinx's items until Gwen arrives."],
+     ["3-2","7 early only if far ahead: it unlocks Jinx and the 7-piece pays consumables."],
+     ["4-1","Level 8, look for Jinx 2 and Shyvana 2."],
+     ["5-1","9, then drop to 5 Ionic Spark for the 5-costs."]],
+  13:[["2-1","Any upgraded AP opener, slamming for Ahri or Mel."],
+     ["3-2","Level and add Jazz and frontline; hold a Viego for after Smeech."],
+     ["4-1","Level 8 and roll for Ahri 2, Leona 2 and Mel."],
+     ["5-1","9 for Smeech, then Rakan or Sona."]],
+  14:[["2-1","Play it as a win streak line unless you are very weak early."],
+     ["3-2","Level 6 and roll for 2-stars; if losing heavily, 7 at 3-5 and roll instead."],
+     ["4-1","Cash out 100+ and flip to the A-side; Senna 2 and the tank 2-star by 4-1."],
+     ["4-2","8 for Akali and Xayah."]]
+};
+
+const COMP_TIPS = {
+  0:[["Shield items on Garen, pure tank items on Yorick.","pub"],
+     ["Mordekaiser wants Rageblade, Edge of Night and a healing item; the line is best from a highroll into the Rakan unlock.","pub"],
+     ["The unlock counts 9 Pentakill star levels: hold every copy to 2-star, not only the units you field.","pub"],
+     ["Mordekaiser is melee and holds the front centre as the bait.","read"]],
+  1:[["Only play it with good Jax items or an econ augment.","pub"],
+     ["Star Attraction Vi on 4-6 gives the 2 EDM spike.","pub"],
+     ["Swiftstriker is not important; one of Kennen or Lillia at 3-star is enough for the Superstar Seraphine.","pub"],
+     ["Jax was nerfed again in 19.2b, so a 3-star Jax without items is not the win condition it was in 19.1.","read"]],
+  2:[["Win streak on the A-side, then flip to B-side when the lobby spikes.","pub"],
+     ["Illaoi can be the primary tank at 3-star instead of Gragas.","pub"],
+     ["Do not cash out small: 400+ is the reward that finishes the 3-stars.","pub"],
+     ["Evelynn dives, so she opens in the front line and jumps out of it.","read"]],
+  3:[["Ashe wants crit and AD, never Rageblade or attack speed.","pub"],
+     ["Lulu takes every mana item: her buff is more Ashe damage.","pub"],
+     ["Annie's tank items come before Ashe's damage items in stage 2.","pub"],
+     ["Take an item augment so all three carries have three items by the end of stage 4.","pub"]],
+  4:[["Have Kai'Sa 2, Draven 2 and an upgraded tank by 4-1, then slow roll.","pub"],
+     ["The Illbeats mixer wants half Health and half AD.","pub"],
+     ["Draven's third item is Last Whisper on Hex and Roll, Striker's Flail on OP.GG; either works.","pub"],
+     ["All the damage is one unit: check the lobby before committing to a contested Draven.","read"]],
+  5:[["Put Evelynn and Seraphine items on Neeko early and move them as soon as she falls off.","pub"],
+     ["Evelynn 2 beats Neeko 3.","pub"],
+     ["Seraphine holds utility or the extra AP carry items; Akali with Red Buff is the late anti-heal.","pub"],
+     ["No gold into XP in stage 2: this line rolls at 5.","pub"]],
+  6:[["Gnar or Karthus hold Kayle's items until she arrives.","pub"],
+     ["A second Rageblade is fine: Mordekaiser wants one later.","pub"],
+     ["If ahead, level 7 early to unlock Kayle.","pub"],
+     ["Four 3-piece traits on one board: an emblem that completes one is worth more than raw stats.","read"]],
+  7:[["The Rock summon is a free early tank; late, treat it as a melee carry.","pub"],
+     ["An econ augment is worth taking here for the Pyke unlock.","pub"],
+     ["With Rock emblems, cut Varus before Camille.","pub"],
+     ["Aurora's leap was cut to 4 hexes in 19.2, so the far corner is no longer safe.","read"]],
+  8:[["Early Renata and Nasus is the fastest way to unlock Thresh.","pub"],
+     ["Vladimir needs a mana item or the Chandelier never casts.","pub"],
+     ["6 Classical only with an emblem; 4 is the breakpoint.","pub"],
+     ["Samira holds Jhin's items once she is 2-star, not before.","pub"]],
+  9:[["Only play it with an early Xayah, before the stage 3 carousel.","pub"],
+     ["Position Janna to tornado the enemy carry on the other side.","pub"],
+     ["Field Xayah early: her damage stacks and the interest pays for Janna.","pub"],
+     ["Scroll of the Beast only if you can reach level 11; otherwise Heavenly Scroll.","pub"]],
+  10:[["Amumu wants no adjacent allies, for Emo.","pub"],
+     ["The comp is Sword hungry: take Sword augments and carousels.","pub"],
+     ["Dropping 6 Slayer at 7 is only right on an econ 5-cost highroll.","pub"],
+     ["All-melee board: spread wide and keep the carries on the outer hexes.","read"]],
+  11:[["Rod hungry: take Rod augments and carousels.","pub"],
+     ["If very rich, level 7 early on 3-5 and roll for upgrades.","pub"],
+     ["Malzahar and Alune both want mana and AP; do not split the set.","read"],
+     ["After the 3-stars, push Managers or the Baron Nashor board.","pub"]],
+  12:[["7 Ionic Spark is a resource generator, not the final board: it pays for 9.","pub"],
+     ["Aurora holds Jinx's items until Gwen unlocks.","pub"],
+     ["Annie is the flexible slot and gives free anti-heal, but it is unreliable late.","pub"],
+     ["At 9, drop to 5 Ionic Spark for 5-cost value.","pub"]],
+  13:[["Viego only goes in at 9, after Smeech unlocks.","pub"],
+     ["Rakan and Sona are the max cap of the board.","pub"],
+     ["An Ahri or Mel collab can be worth fielding early for the Sona unlock.","pub"],
+     ["3 Jazz is the whole comp: a Jazz emblem beats a fourth Choreographer.","read"]],
+  14:[["Play it as a win streak comp; take any cashout of 100+.","pub"],
+     ["If losing heavily, 7 at 3-5 and roll, then flip to the A-side.","pub"],
+     ["AD on Senna, bruiser items on Akali.","read"],
+     ["5 True Damage is the weakest vertical in this app's data; the Akali board is the stronger True Damage line.","read"]]
+};
+
+function compOpenerHTML(i){
+  const o = COMP_OPENER[i]; if(!o) return "";
+  return `<h2>Opener</h2>
+    <div class="card opn">${o.map(([l,t])=>`<div class="ostep"><span class="ol">${esc(l)}</span><span class="ot">${esc(t)}</span></div>`).join("")}</div>
+    <p class="fine">Opener and transition: tftacademy's comp guide for this line (patch 19.2b), with the round for each level from the Leveling tab. The final board is the one above.</p>`;
+}
+
+function compTipsHTML(i){
+  const t = COMP_TIPS[i]; if(!t) return "";
+  return `<h2>Tips</h2>
+    <div class="card tips">${t.map(([x,s])=>`<div class="tip"><span class="dot"></span><span>${esc(x)}${s==="read"?` <em class="rd">read</em>`:""}</span></div>`).join("")}</div>
+    <p class="fine">Unmarked tips are the comp guide's own (tftacademy, patch 19.2b, plus the app's item sources). Marked <em class="rd">read</em> tips are this app's read of the board, the same way the positions are placed by rule rather than published.</p>`;
+}
+
+document.getElementById("augfine").textContent = AUGS.length + " of the patch's augments: every S entry on PivotTFT's 19.2b list (updated 23 Dec 2026), the A entries that matter for the comps here, and every XP and gold augment. tft.build's hand ranking of the same patch keeps only 9 augments in S and shares 3 of PivotTFT's 17 (Branching Out, Branching Out+, Latent Forge), so both lists are judgment calls that disagree at the edges.";
+renderAugs(); renderLeveling(); route();
+
 </script>
 </body>
 </html>

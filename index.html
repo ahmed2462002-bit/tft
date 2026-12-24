@@ -555,6 +555,16 @@ h2{letter-spacing:.16em; font-size:10px; color:var(--acc)}
 .sheet .mx:active{transform:scale(.92)}
 .sheet .mgrp{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 /* in a narrow window one column keeps every label on a single line */
+/* the tab pill tightens before it ever clips: smaller labels, then icons only */
+@media (max-width:345px){
+  .botbar button{font-size:8.5px; letter-spacing:.02em; padding:8px 0 7px; gap:2px}
+  .botbar button svg{width:18px; height:18px}
+  .botbar .in{padding:0 2px}
+}
+@media (max-width:312px){
+  .botbar button{font-size:0; letter-spacing:0; padding:9px 0 8px}
+  .botbar button svg{width:21px; height:21px}
+}
 @media (max-width:340px){
   .hdr__top::after{width:40px; height:40px; left:9px}
   .brand{padding-left:48px}

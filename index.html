@@ -50,9 +50,7 @@
   .hdr.stuck{box-shadow:0 12px 24px -22px #000}
   .hdr__top{display:flex; align-items:center; justify-content:space-between; gap:var(--s3);
     max-width:620px; margin:0 auto; padding:var(--s3) var(--s4) var(--s2); overflow:hidden;
-    transition:max-height .28s var(--ease), opacity .2s var(--ease), padding .28s var(--ease);
     max-height:64px; min-height:64px;}
-  .hdr.mini .hdr__top{max-height:0; opacity:0; padding-top:0}
   .brand{display:flex; align-items:baseline; gap:var(--s2); min-width:0; padding-left:52px}
   .brand b{font-size:var(--fs-16); font-weight:700; letter-spacing:-.01em; white-space:nowrap}
   .brand span{font-size:var(--fs-11); color:var(--muted); letter-spacing:.02em; white-space:nowrap;
@@ -1236,15 +1234,12 @@ function renderResults(){
   }).join("");
 }
 
-/* the brand row folds away once you start reading */
+/* the bar with the collar and the name never moves: the page scrolls under it */
 (function(){
   const hdr = document.getElementById("hdr");
-  let mini = false;
   window.addEventListener("scroll", function(){
     const y = window.scrollY || document.documentElement.scrollTop || 0;
     hdr.classList.toggle("stuck", y > 2);
-    if(!mini && y > 64){ mini = true; hdr.classList.add("mini"); }
-    else if(mini && y < 20){ mini = false; hdr.classList.remove("mini"); }
   }, {passive:true});
   paintPatch();
 })();

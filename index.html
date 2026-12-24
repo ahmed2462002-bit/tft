@@ -766,13 +766,16 @@ h2::after{content:""; flex:1; height:1px;
   <section id="screen-augments" class="screen">
     <h1>Best augments</h1>
     <div class="patchcard"><div id="augstamp"></div></div>
-    <p class="lede">Split by rarity, offered at 2-1, 3-2 and 4-2. Grades are the tier-list editors' judgment: Riot publishes no augment win rates, average placements or pick rates, so nothing here is a measured win rate.</p>
+    <p class="lede">Split by rarity, offered at 2-1, 3-2 and 4-2. Each card carries its own patch 19.2 line, or says plainly that Riot did not touch it. Grades are the tier-list editors' judgment: Riot publishes no augment win rates, average placements or pick rates, so nothing here is a measured win rate.</p>
     <p class="fine" id="augpickfine">Under each augment: the three comps here it suits best, ranked, with the carry or trait it serves. The order follows what the effect feeds - the carry it powers, the trait it steps, the item it replaces - starting from the augments each comp already lists. Judgment, not measured win rates; where fewer than three comps really want an augment, the card says so rather than filling the slot.</p>
     <div class="seg" id="augfilter">
       <button class="on" data-f="all" onclick="setAugFilter('all')">All</button>
       <button data-f="S" onclick="setAugFilter('S')">S tier</button>
       <button data-f="A" onclick="setAugFilter('A')">A tier</button>
       <button data-f="econ" onclick="setAugFilter('econ')">Econ</button>
+      <button data-f="chg" onclick="setAugFilter('chg')">Changed</button>
+      <button data-f="buff" onclick="setAugFilter('buff')">Buffed</button>
+      <button data-f="nerf" onclick="setAugFilter('nerf')">Nerfed</button>
     </div>
     <div id="auglist"></div>
     <p class="fine" id="augfine"></p>
@@ -999,6 +1002,69 @@ const PATCHTR = {
   "Ionic Spark":  {d:"adj",  p:"19.2", c:"Prismatic fan waves now ramp up over combat, and a fix makes them ignore 50% magic resist."},
   "Jazz":         {d:"adj",  p:"19.2", c:"(4) reworked: Jazz champions now get 50% more of the bonus."}
 };
+/* ---------- patch 19.2 / 19.2b augment changes ----------
+   Line by line from Riot's own patch 19.2 notes (15 December 2026) and the 19.2b
+   mid-patch section of the same post (18 December 2026). 19.2b changed no augment:
+   it carried only the Annie and Jax nerfs. d = buff | nerf | adj, p = the patch,
+   c = the change as Riot lists it, old value first. */
+const PATCHAUG = {
+  "Level Up!":                  {d:"nerf", p:"19.2", c:"Initial XP granted 10 to 8."},
+  "Pentakill Prismatic Tour":   {d:"buff", p:"19.2", c:"Ghoul damage 10% of max Health to 12%."},
+  "K/DA Prismatic Tour+":       {d:"adj",  p:"19.2", c:"Free rerolls 6 to 8, but it no longer grants a Tiny Champion Duplicator."},
+  "Ionic Spark Prismatic Tour": {d:"adj",  p:"19.2", c:"Wave damage 595 to 700, but the Fansign hex now needs a 2-star champion to sign it."},
+  "Hitmaker Crown":             {d:"buff", p:"19.2", c:"Champions granted: Senna to Senna and Lucian."},
+  "Dig on This":                {d:"buff", p:"19.2", c:"Stat bonus 150% to 220%."},
+  "Pandora's Bench":            {d:"adj",  p:"19.2", c:"Roll odds now match the real pool, so units without enough copies left can no longer be rolled."}
+};
+
+/* The rest of the patch's augment changes, for augments this page does not grade.
+   Same source, same patch. Tooltip-only edits are not here: see the note under the list. */
+const PATCHAUG_EXTRA = {
+  "True Damage Prismatic Tour": {d:"buff", c:"The 4-loss pattern is gone, and the minimum Health to be offered it drops 50 to 40."},
+  "Bite Marks":                 {d:"buff", c:"Tank damage multiplier 30% to 40%."},
+  "Axe Crescendo":              {d:"buff", c:"Ability damage 155/235/375/640 to 165/250/400/680."},
+  "1000 Cuts":                  {d:"nerf", c:"Gold 12 to 7."},
+  "Aim High":                   {d:"buff", c:"Now also grants 7 gold when you buy the champion it unlocks."},
+  "Cheat Code":                 {d:"adj",  c:"Gold curve moved: silver loses its stage 6+ gold, gold gains stage 3 and 4 gold, prismatic gains stages 2 to 5 and loses stage 6."},
+  "Cloning":                    {d:"buff", c:"Slightly more likely to offer higher-cost units."},
+  "Cognitive Overload":         {d:"buff", c:"Gold granted 7 to 11."},
+  "Dummify":                    {d:"buff", c:"Health gained from allies 60% to 75%."},
+  "Epoch":                      {d:"buff", c:"Rerolls granted 2 to 3."},
+  "Epoch+":                     {d:"buff", c:"Rerolls granted 2 to 3."},
+  "FOURcing":                   {d:"buff", c:"Health granted 100 to 120."},
+  "Mad Science":                {d:"nerf", c:"Huge ally AD and AP 20% to 16%, tiny ally attack speed 20% to 16%."},
+  "Makeshift Armor I":          {d:"buff", c:"Now applies to non-champion allies."},
+  "Makeshift Armor II":         {d:"buff", c:"Resists 50 to 55, and it now applies to non-champion allies."},
+  "Management Track+":          {d:"buff", c:"Gold needed to cash out 25 to 20."},
+  "Pain into Passion":          {d:"adj",  c:"No longer pays at the end of combat; it pays in the next planning phase."},
+  "Promised Protection":        {d:"nerf", c:"Bonus mana 20% to 15%."},
+  "Pyramid Scheme":             {d:"nerf", c:"Gold stolen per combat 3 to 1."},
+  "Randuins Omen":              {d:"buff", c:"Resists granted 33 to 40."},
+  "Small Squad":                {d:"buff", c:"Stat increase 125% to 140%."},
+  "Submit to the Pit":          {d:"nerf", c:"AD and AP per second 3% to 2.5%."},
+  "Star Power":                 {d:"adj",  c:"Temporarily disabled for a 19.3 rework, and now exclusive with Weight the Worth."},
+  "Weight the Worth":           {d:"adj",  c:"Now mutually exclusive with Double Trouble."},
+  "Hundred Percent Chance Of Slay": {d:"adj", c:"New in 19.2: a Kai'Sa and an Evelynn, 3% crit on both when the strongest Kai'Sa attacks, and an execute under 12% Health at 100% crit."},
+  "Arcanist Circlet":           {d:"buff", c:"Champions granted: Swain to Swain and Karthus."},
+  "Arcanist Crown":             {d:"buff", c:"Champions granted: Swain to Swain and Ziggs."},
+  "Beach Pop Circlet":          {d:"adj",  c:"Champion granted: Syndra to Renekton."},
+  "Beach Pop Crown":            {d:"adj",  c:"Item granted: Blue Buff to Tear of the Goddess."},
+  "Heartsteel Circlet":         {d:"buff", c:"Champions granted: K'Sante to K'Sante and Ezreal."},
+  "Heartsteel Crown":           {d:"buff", c:"Champions granted: K'Sante to K'Sante and Kayn."},
+  "Hitmaker Circlet":           {d:"buff", c:"Champions granted: Senna to Senna and Lucian."},
+  "Illbeats Crown":             {d:"adj",  c:"Item granted: Spear of Shojin to B.F. Sword."},
+  "Ionic Spark Crown":          {d:"buff", c:"Champions granted: Elise to Elise and Annie."},
+  "Jazz Circlet":               {d:"buff", c:"Champions granted: Bard to Bard and a 2-star Lucian."},
+  "Jazz Crown":                 {d:"buff", c:"Champions granted: Galio to Galio and Lucian."},
+  "K/DA Crown":                 {d:"buff", c:"Champions granted: Neeko to Neeko and Gragas."},
+  "Pentakill Circlet":          {d:"adj",  c:"Champion granted: Viego to Karthus."},
+  "Renegade Crown":             {d:"buff", c:"Champions granted: Qiyana to two Qiyanas."},
+  "Swiftstriker Circlet":       {d:"buff", c:"Champions granted: Bard to Bard and a 2-star Yunara."},
+  "Swiftstriker Crown":         {d:"buff", c:"Champions granted: Bard to Bard and Jax."},
+  "True Damage Circlet":        {d:"buff", c:"Champions granted: Ekko to Ekko and Qiyana."}
+};
+
+
 
 const ICON_U = D.icons.u, ICON_I = D.icons.i;
 
@@ -1467,7 +1533,12 @@ function setAugFilter(f){
 }
 function renderAugs(){
   const rows = AUGS.map((a,i)=>({a,i})).filter(({a})=>
-    augFilter==="all" ? true : augFilter==="econ" ? !!a[4] : a[2]===augFilter);
+    augFilter==="all" ? true
+    : augFilter==="econ" ? !!a[4]
+    : augFilter==="chg" ? !!PATCHAUG[a[0]]
+    : augFilter==="buff" ? (PATCHAUG[a[0]]||{}).d==="buff"
+    : augFilter==="nerf" ? (PATCHAUG[a[0]]||{}).d==="nerf"
+    : a[2]===augFilter);
   const order = {S:0,G:1,P:2};
   rows.sort((x,y)=> (order[x.a[1]]-order[y.a[1]]) || ((x.a[2]==="S"?0:1)-(y.a[2]==="S"?0:1)) || x.a[0].localeCompare(y.a[0]));
   let out = "", last = "";
@@ -1478,14 +1549,30 @@ function renderAugs(){
     }
     const picks = AUGPICK[a[0]] || fitsFor(a[0]).map(i=>[i,"fits this comp's units"]);
     const note = AUGNOTE[a[0]] || "";
-    out += `<div class="aug">
-      <div class="top"><img class="aicon rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" loading="lazy"><span class="tier ${a[2]}">${a[2]}</span><span class="anm">${esc(a[0])}</span><span class="rar">${RAR[a[1]]}</span></div>
+    const chg = PATCHAUG[a[0]] || null;
+    const gl = {buff:"\u25B2", nerf:"\u25BC", adj:"\u25C6"};
+    out += `<div class="aug${chg?" pk-"+chg.d:""}">
+      <div class="top"><img class="aicon rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" loading="lazy"><span class="tier ${a[2]}">${a[2]}</span><span class="anm">${esc(a[0])}</span><span class="rar">${RAR[a[1]]}</span>${chg?`<span class="pkbadge ${chg.d}" title="Patch ${chg.p}">${gl[chg.d]}</span>`:""}</div>
       <p>${augInline(a[3])}</p>
+      ${chg?`<div class="pchg ${chg.d}"><span class="tag">Patch ${chg.p} \u00b7 ${chg.d==="buff"?"Buff":chg.d==="nerf"?"Nerf":"Adjusted"}</span><p>${augInline(chg.c)}</p></div>`
+        :`<div class="pchg none"><span class="tag">Patch history</span><p>No change in 19.2 or 19.2b: Riot's notes for both patches leave this augment alone.</p></div>`}
       ${a[4]?`<p class="shift">Shifts levels: ${esc(a[4])}</p>`:""}
       ${picks.length?`<div class="picks">${picks.map(([ci,why],k)=>`<button class="pk" onclick="openComp(${ci})"><i>${k+1}</i><span><b>${esc(D.comps[ci].name)}</b><em>${augInline(why)}</em></span></button>`).join("")}</div>`:""}
       ${note?`<p class="pknote">${augInline(note)}</p>`:""}
     </div>`;
   });
+  if(augFilter==="all"){
+    const gl2 = {buff:"\u25B2", nerf:"\u25BC", adj:"\u25C6"};
+    const extra = Object.keys(PATCHAUG_EXTRA).map(n=>{
+      const v = PATCHAUG_EXTRA[n];
+      return `<div class="arow"><span class="pkbadge ${v.d}">${gl2[v.d]}</span>
+        <span class="ab"><b>${esc(n)}</b><em>${augInline(v.c)}</em></span></div>`;
+    }).join("");
+    out += `<h2>Changed in 19.2, not graded here</h2>
+      <p class="tiernote">Riot changed these augments in 19.2 as well. They are not among the sixty this page grades, so they are listed rather than carded.</p>
+      <div class="card">${extra}</div>
+      <p class="fine">Tooltip-only edits are left out: Lucky Gloves+ and It's Me Baby gained a tracker, Strange Duet gained a reminder toast, Bonus Gifts reworded its tooltip, Pandora's Box was renamed Supercombobulator, and Level Up! redrew its XP bar in steps of 6. Crests and Crowns now hand their champions straight to the bench instead of through an orb, on top of the champion swaps listed above. 19.2b changed no augment at all: it carried only the Annie and Jax nerfs.</p>`;
+  }
   document.getElementById("auglist").innerHTML = out || `<p class="hint">Nothing in that filter.</p>`;
 }
 

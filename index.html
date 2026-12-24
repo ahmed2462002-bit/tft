@@ -49,9 +49,9 @@
     transition:box-shadow .25s var(--ease);}
   .hdr.stuck{box-shadow:0 12px 24px -22px #000}
   .hdr__top{display:flex; align-items:center; justify-content:space-between; gap:var(--s3);
-    max-width:620px; margin:0 auto; padding:var(--s3) var(--s4) 0; overflow:hidden;
+    max-width:620px; margin:0 auto; padding:var(--s3) var(--s4) var(--s2); overflow:hidden;
     transition:max-height .28s var(--ease), opacity .2s var(--ease), padding .28s var(--ease);
-    max-height:46px;}
+    max-height:52px; min-height:52px;}
   .hdr.mini .hdr__top{max-height:0; opacity:0; padding-top:0}
   .brand{display:flex; align-items:baseline; gap:var(--s2); min-width:0}
   .brand b{font-size:var(--fs-16); font-weight:700; letter-spacing:-.01em; white-space:nowrap}
@@ -675,12 +675,12 @@ body{
 .screen{position:relative; z-index:1}
 .hdr{border-bottom:1px solid rgba(63,17,24,.85)}
 
-/* the mask itself, faint, behind the title */
+/* his two pistols, crossed, faint, behind the title */
 .hdr__top{position:relative}
 .hdr__top::after{
-  content:""; position:absolute; left:2px; top:50%; width:160px; height:92px;
-  transform:translateY(-50%); opacity:.12; pointer-events:none;
-  background:url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 76'><path d='M60 8 C40 8 28 18 26 34 L24 48 C23 56 30 62 40 62 L60 70 L80 62 C90 62 97 56 96 48 L94 34 C92 18 80 8 60 8 Z' fill='none' stroke='%23aaa3a1' stroke-width='2'/><path d='M36 38 C42 34 50 33 54 35 C50 39 42 42 36 40 Z' fill='%23aaa3a1'/><path d='M84 38 C78 34 70 33 66 35 C70 39 78 42 84 40 Z' fill='%23aaa3a1'/><path d='M60 16 L60 60' stroke='%23aaa3a1' stroke-width='1.2' opacity='.7'/></svg>") no-repeat center/contain;
+  content:""; position:absolute; left:2px; top:50%; width:96px; height:48px;
+  transform:translateY(-50%); opacity:.17; pointer-events:none;
+  background:url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 56'><g fill='none' stroke='%23aaa3a1' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'><g transform='translate(55,26) rotate(-14)'><path d='M44-4.5L-8-4.5L-12-8.5L-19-8.5L-19-4.5L-19 3.5L-24 9L-30 20L-22 23L-14 11L-8 5L-5 11L3 11L7 5L44 5L49 9L49-9L44-4.5Z'/><circle cx='4' cy='0' r='2.1' stroke='%23dca868'/><circle cx='20' cy='0' r='2.1' stroke='%23dca868'/><circle cx='34' cy='0' r='2.1' stroke='%23dca868'/></g><g transform='translate(55,26) scale(-1,1) rotate(-14)'><path d='M44-4.5L-8-4.5L-12-8.5L-19-8.5L-19-4.5L-19 3.5L-24 9L-30 20L-22 23L-14 11L-8 5L-5 11L3 11L7 5L44 5L49 9L49-9L44-4.5Z'/><circle cx='4' cy='0' r='2.1' stroke='%23dca868'/><circle cx='20' cy='0' r='2.1' stroke='%23dca868'/><circle cx='34' cy='0' r='2.1' stroke='%23dca868'/></g></g></svg>") no-repeat center/contain;
 }
 
 /* the live patch dot takes the emerald from his chestpiece */

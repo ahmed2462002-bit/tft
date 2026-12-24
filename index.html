@@ -1589,6 +1589,11 @@ function renderChamps(){
     </button>`;
   }).join("") || `<p class="hint">Nothing matches that.</p>`;
 }
+function setChSort(k){
+  chSort = k;
+  document.querySelectorAll("#chsort button").forEach(b=>b.classList.toggle("on", b.dataset.s===k));
+  renderChamps();
+}
 function setChCost(c){
   chFilter = c;
   document.querySelectorAll("#chcost button").forEach(b=>b.classList.toggle("on", +b.dataset.c===c));

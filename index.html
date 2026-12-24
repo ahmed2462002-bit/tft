@@ -591,6 +591,9 @@ main{padding-bottom:var(--s6)}
 .statgrid.small div{padding:9px 11px}
 
 
+.ebadge{display:inline-block; font-style:normal; font-size:8.5px; letter-spacing:.08em; font-weight:700;
+  color:var(--acc-ink); border:1px solid rgba(211,177,115,.42); border-radius:5px; padding:1px 4px 0;
+  margin-left:5px; vertical-align:1.5px; white-space:nowrap}
 /* ---------- before it is finished: early board, holders, plan ---------- */
 .card.early .etag{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:12px 0 6px}
 .card.early .etag:first-child{margin-top:0}
@@ -1175,7 +1178,7 @@ function renderList(){
     out += grp.map(({c,i})=>`
       <button class="row" onclick="openComp(${i})">
         <img class="face" src="${iconU(c.carry)}" alt="">
-        <span class="nm"><b>${esc(c.name)}</b><em>${esc(c.trait.split(" / ")[0])} · ${c.board.length} units · lv ${c.level}</em></span>
+        <span class="nm"><b>${esc(c.name)}${(typeof EARLY === "object" && EARLY && EARLY[i] && (EARLY[i].units||[]).length) ? `<i class="ebadge" title="Early and mid boards on this comp">EARLY BOARD</i>` : ""}</b><em>${esc(c.trait.split(" / ")[0])} · ${c.board.length} units · lv ${c.level}</em></span>
         <span class="stat">${c.avg ? `<b>${c.avg}</b><em>AVG</em>` : `<b>${esc(c.diff||"")}</b><em>DIFF</em>`}</span>
       </button>`).join("");
   });

@@ -374,11 +374,7 @@
   .miss img{width:20px; height:20px; border-radius:4px; opacity:.4; filter:grayscale(1);
     background:var(--surf-3)}
 
-  /* ---------- footer / toast ---------- */
-  footer{max-width:620px; margin:var(--s7) auto 0; padding:var(--s4) var(--s4) 0;
-    border-top:1px solid var(--line); color:var(--faint); font-size:var(--fs-11); line-height:1.7}
-  footer p{margin:0 0 var(--s2)}
-  footer p:last-child{margin-bottom:0}
+  /* ---------- toast ---------- */
   .toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom));
     transform:translate(-50%, 8px); background:var(--acc); color:#06201a;
     padding:10px 18px; border-radius:var(--r-p); font-size:var(--fs-13); font-weight:700;
@@ -849,18 +845,6 @@ h2::after{content:""; flex:1; height:1px;
   </section>
 
 </main>
-
-<footer>
-  <p>Ranking, average placement, top 4 rate, pick rate and tier letters: MetaTFT&#39;s comps page - ranked, patch 19.2b, last three days, Platinum+ - about 7.97 million comps analysed, read 23 December 2026 at 19:52 EET. MetaTFT clusters similar final boards and weights recent games more; the average position in a game is 4.5, so anything under that is winning. Pick rate is the number MetaTFT prints, with no unit.</p>
-  <p>Nothing else is mixed into the ranking. MetaTFT lists 53 comps; the fifteen built here are the ones this app can show in full. Seraphine Reroll, which this page used to carry, has no MetaTFT entry for its seven-unit board, so it is not ranked. Four of MetaTFT&#39;s A tier are also not built - Trickshot Vayne (4.30), Ionic Spark Jinx (4.39), Trickshot Draven Kai&#39;Sa (4.44) and Choreographer Ahri Garen (4.48) - because a comp on this page carries a team planner code you can copy, and MetaTFT&#39;s comp panel shows positioning, levelling, early boards, augments and tips but no code.</p>
-  <p>Items: OP.GG, TFT Codex, ApexTFT. Team codes: tft.build, 20 Dec 2026.</p>
-  <p>Positioning: tftcodex, placed by rule - each comp's detail screen says what that means.</p>
-  <p>Augments: grades from PivotTFT's tier list, patch 19.2b, updated 23 Dec 2026; effects from Riot's game data via PivotTFT. Riot publishes no augment win rates.</p>
-  <p>Leveling: Mobalytics leveling and standard leveling guides, updated 21 Dec 2026; TFT Ninja when-to-level, 8 Nov 2026.</p>
-  <p>Champions, items and traits: TFT Codex's Set 19 pages - cost, traits, base stats, abilities, item text and recipes, breakpoint ladders - read 23 December 2026 at 19:25 UTC, taken from Riot's game data. Champion average placement, top 4 and pick rate are TFT Codex's Diamond+ sample, last seven days. MetaTFT publishes no per-champion numbers this app can read, so none are invented.</p>
-  <p>Items on the board: the three builds on each comp are the ones the items card explains; any further item holder shown on a hex is one TFT Codex publishes for that comp's board, and the comp screen says which units those are.</p>
-  <p>Trait counts on a comp are counted from the units on that comp's board, not copied from a guide. Patch notes: Riot's 19.2 notes and its 19.2b mid-patch update, with TFT Codex's patch comparison for the measured moves.</p>
-</footer>
 <nav class="botbar" aria-label="Sections">
   <div class="in">
     <button data-nav="comps" class="on" onclick="go('')" aria-label="Comps">

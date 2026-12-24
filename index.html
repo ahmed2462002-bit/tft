@@ -791,6 +791,7 @@ h2::after{content:""; flex:1; height:1px;
 
   <section id="screen-mine" class="screen">
     <h1>My board</h1>
+    <p class="lede">Tap the traits and units you hold and this ranks the comps that fit. REVIEW in the window bar does it from a screenshot: it opens your gallery after the match, you pick the board you finished on, and it fills this in. It reads only the picture you choose, never the game while it runs.</p>
     <div class="stamprow"><div id="minestamp"></div></div>
     <h2>Emblems you hold</h2>
     <input id="qt" class="search" placeholder="Search traits" oninput="renderChips()">
@@ -1934,7 +1935,7 @@ function renderSound(){
   sndM = Number(TFTSound.musicLevel()) || 0;
   sndC = Number(TFTSound.countLevel()) || 0;
   body.innerHTML = sndRow("Music", "music", sndM) + sndRow("Jhin count voice", "jhin", sndC)
-    + `<p class="note">Drag a slider or tap \u2212 / +; each step is 0.01 of the media stream. At 0.00 that one is off. The music ducks under a count or a scan and comes back by itself. Both start at 0.01 every time the app opens, and hold where you leave them until you close it.</p>`;
+    + `<p class="note">Drag a slider or tap \u2212 / +; each step is 0.01 of the media stream. At 0.00 that one is off. The music ducks under a count or a review and comes back by itself. Both start at 0.01 every time the app opens, and hold where you leave them until you close it.</p>`;
 }
 function sndRow(label, key, val){
   const pct = Math.round(val * 100);

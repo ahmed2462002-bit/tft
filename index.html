@@ -594,6 +594,7 @@ main{padding-bottom:var(--s6)}
 .ebadge{display:inline-block; font-style:normal; font-size:8.5px; letter-spacing:.08em; font-weight:700;
   color:var(--acc-ink); border:1px solid rgba(211,177,115,.42); border-radius:5px; padding:1px 4px 0;
   margin-left:5px; vertical-align:1.5px; white-space:nowrap}
+.appver{color:var(--acc-ink); font-weight:600}
 /* ---------- before it is finished: early board, holders, plan ---------- */
 .card.early .etag{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:12px 0 6px}
 .card.early .etag:first-child{margin-top:0}
@@ -1100,6 +1101,10 @@ const ICON_U = D.icons.u, ICON_I = D.icons.i;
 /* ---------- the patch stamp ----------
    The live patch and the date its data was read live here, once.
    Every chip, card and comp reads from PATCH, so a patch update is one edit. */
+/* The build of this page. build.sh rewrites this line from the one version number it
+   builds with, so the page can never claim a version the APK does not have. */
+const APPV = "9.2";
+
 const PATCH = (function(){
   const p = String(D.dataDate).split(" ");
   const short = p.length === 3 ? p[0] + " " + p[1].slice(0, 3) + " " + p[2] : D.dataDate;
@@ -1108,7 +1113,8 @@ const PATCH = (function(){
 function stampHTML(extra){
   return `<span class="stamp"><span class="dot"></span><b>Patch ${PATCH.id}</b>` +
     `<span class="sep">·</span><span>data read ${PATCH.short} ${D.readAt} EET</span>` +
-    (extra ? `<span class="sep">·</span><span>${extra}</span>` : "") + `</span>`;
+    (extra ? `<span class="sep">·</span><span>${extra}</span>` : "") +
+    `<span class="sep">·</span><span class="appver">v${APPV}</span>` + `</span>`;
 }
 function paintPatch(){
   const label = document.getElementById("pchip-label");

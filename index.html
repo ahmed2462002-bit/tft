@@ -905,7 +905,6 @@ h2::after{content:""; flex:1; height:1px;
       <button class="mbtn" onclick="go('leveling')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5"/><path d="M6.5 10.5L12 5l5.5 5.5"/><path d="M6.5 19.5h11"/></svg><b>Leveling</b></button>
       <button class="mbtn" onclick="go('mine')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l7.4 4.3v8.9L12 20.8l-7.4-4.4V7.5z"/><path d="M12 12.1l3.4-2v4l-3.4 2-3.4-2v-4z"/></svg><b>My board</b></button>
       <button class="mbtn" onclick="go('sound')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3l4.5-3.5v12l-4.5-3.5h-3z"/><path d="M16 8.5a4.5 4.5 0 010 7"/><path d="M18.5 6a8 8 0 010 12"/></svg><b>Sound</b></button>
-      <button class="mbtn" onclick="installApp()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2v10.6"/><path d="M7.6 10.8L12 15.2l4.4-4.4"/><path d="M5 19.6h14"/></svg><b>Install app</b></button>
     </div>
   </div>
 </div>
@@ -1799,7 +1798,7 @@ function renderTraits(){
 }
 
 /* ================= sound ================= */
-let sndM = 0.07, sndC = 0.08;
+let sndM = 0.01, sndC = 0.01;
 function soundInApp(){
   return !!(window.TFTSound && typeof window.TFTSound.musicLevel === "function");
 }
@@ -1813,7 +1812,7 @@ function renderSound(){
   sndM = Number(TFTSound.musicLevel()) || 0;
   sndC = Number(TFTSound.countLevel()) || 0;
   body.innerHTML = sndRow("Music", "music", sndM) + sndRow("Jhin count voice", "jhin", sndC)
-    + `<p class="note">Drag a slider or tap \u2212 / +; each step is 0.01 of the media stream. At 0.00 that one is off. The music ducks under a count or a scan and comes back by itself. Both levels are saved the moment you change them.</p>`;
+    + `<p class="note">Drag a slider or tap \u2212 / +; each step is 0.01 of the media stream. At 0.00 that one is off. The music ducks under a count or a scan and comes back by itself. Both start at 0.01 every time the app opens, and hold where you leave them until you close it.</p>`;
 }
 function sndRow(label, key, val){
   const pct = Math.round(val * 100);

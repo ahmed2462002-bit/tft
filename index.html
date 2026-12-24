@@ -1188,32 +1188,24 @@ const EARLY = {"15":{"when":["AD components for Qiyana, especially B.F. Swords f
 /* What to play before the comp is finished, who holds the items, and the level/roll plan.
    Filled from the sources named on each entry; where a source publishes nothing, the entry
    says so instead of guessing. */
-function miniBoardHTML(list){
-  const grid = {};
+/* The early and mid boards from Mobalytics' guide, drawn with the same board as the comp:
+   hexes, the item holder on the gold hex, items on the hexes, tap for the unit. */
+function coordBoard(list){
+  const units = [];
   (list||[]).forEach(u=>{
     const c = u[2];
     if(!c) return;
     const k = Number(c) - 1;
     if(!(k >= 0 && k <= 27)) return;
-    grid[Math.floor(k/7) + "-" + (k%7)] = u;
+    units.push([u[0], (u[1]||[]).filter(Boolean), Math.floor(k/7), k%7]);
   });
-  let out = '<div class="mini">';
-  for(let r=0;r<4;r++){
-    out += '<div class="mrow">';
-    for(let col=0;col<7;col++){
-      const u = grid[r+"-"+col];
-      if(u){
-        const its = (u[1]||[]).filter(Boolean);
-        out += `<div class="mhex on"><img src="${iconU(u[0])}" alt="${esc(u[0])}">`
-             + (its.length?`<span class="mi">${its.slice(0,3).map(i=>`<img src="${iconI(i)}" alt="">`).join("")}</span>`:"")
-             + `</div>`;
-      } else {
-        out += '<div class="mhex"></div>';
-      }
-    }
-    out += '</div>';
-  }
-  return out + '</div>';
+  if(!units.length) return "";
+  const holder = units.slice().sort((a,b)=>(b[1]||[]).length-(a[1]||[]).length)[0];
+  if(holder && !(holder[1]||[]).length) { /* nobody holds items: no gold hex */ }
+  const cap = holder
+    ? `<b>${esc(holder[0])}</b> holds ${holder[1].map(esc).join(", ")} on this board \u00b7 tap any hex for the unit and its items`
+    : `Tap any hex for the unit`;
+  return gridBoard(units, (holder && holder[1].length) ? holder[0] : null, cap);
 }
 
 function earlyHTML(i){
@@ -1223,12 +1215,12 @@ function earlyHTML(i){
   let h = "";
   if(e.when && e.when.length) h += `<p class="etag">When to take it</p>${bullets(e.when)}`;
   if(e.units && e.units.length){
-    h += `<p class="etag">Early board, hex for hex</p>` + miniBoardHTML(e.units)
-      + `<p class="erow dim">${e.units.map(u=>esc(u[0])).join(", ")}${e.units.some(u=>(u[1]||[]).length)?` \u00b7 items on ${e.units.filter(u=>(u[1]||[]).length).map(u=>esc(u[0])).join(", ")}`:""}</p>`;
+    h += `<p class="etag">Early board</p>` + coordBoard(e.units)
+      + `<p class="erow dim">${e.units.map(u=>esc(u[0])).join(", ")}</p>`;
   }
   if(e.early && e.early.length) h += `<p class="etag">Early, 2-1 to 3-1</p>${bullets(e.early)}`;
   if(e.mid && e.mid.length) h += `<p class="etag">Mid, 3-2 to 4-1</p>${bullets(e.mid)}`;
-  if(e.midUnits && e.midUnits.length) h += `<p class="etag">Mid board, hex for hex</p>` + miniBoardHTML(e.midUnits)
+  if(e.midUnits && e.midUnits.length) h += `<p class="etag">Mid board</p>` + coordBoard(e.midUnits)
       + `<p class="erow dim">${e.midUnits.map(u=>esc(u[0])).join(", ")}</p>`;
   if(e.holders && e.holders.length){
     h += `<p class="etag">Item holders</p>` + e.holders.map(x=>
@@ -1240,18 +1232,20 @@ function earlyHTML(i){
   return `<h2>Before it's finished</h2><div class="card early">${h}</div>`;
 }
 
-function boardHTML(c){
+/* One board, drawn the same way everywhere: the comp's finished board, and the early and
+   mid boards in the "before it's finished" block. units = [[name, items, row, col]]. */
+function gridBoard(units, carry, capText){
   const grid = {};
-  c.board.forEach(([n,r,col])=> grid[r+"-"+col]=n);
+  (units||[]).forEach(u=>{ if(u && u[2]!=null && u[3]!=null) grid[u[2]+"-"+u[3]] = u; });
   let out = "";
   for(let r=0;r<4;r++){
     out += `<div class="brow${r%2?" odd":""}">`;
     for(let col=0;col<7;col++){
-      const n = grid[r+"-"+col];
-      if(n){
-        const its = itemsFor(c,n);
-        const carry = n===c.carry;
-        out += `<div class="hex${carry?" carry":""}${its.length?" hasitems":""}" onclick="peek(this)" data-u="${esc(n)}" data-c="${carry?1:0}" data-i="${esc(its.join("|"))}">
+      const u = grid[r+"-"+col];
+      if(u){
+        const n = u[0], its = (u[1]||[]).filter(Boolean);
+        const isCarry = n === carry;
+        out += `<div class="hex${isCarry?" carry":""}${its.length?" hasitems":""}" onclick="peek(this)" data-u="${esc(n)}" data-c="${isCarry?1:0}" data-i="${esc(its.join("|"))}">
           <span class="hx"></span><span class="pic"><img src="${iconU(n)}" alt="${esc(n)}"></span>
           ${its.length?`<span class="items">${its.slice(0,3).map(it=>`<img src="${iconI(it)}" alt="${esc(it)}">`).join("")}</span>`:""}
         </div>`;
@@ -1261,6 +1255,11 @@ function boardHTML(c){
     }
     out += `</div>`;
   }
+  return `<div class="bwrap"><div class="board">${out}</div><div class="cap">${capText||""}</div></div>`;
+}
+
+function boardHTML(c){
+  const units = c.board.map(([n,r,col])=>[n, itemsFor(c,n), r, col]);
   const names = c.board.map(b=>b[0]);
   const builds = c.builds.map(b=>b[1]);
   const extras = names.filter(u=> itemsFor(c,u).length && builds.indexOf(u)<0);
@@ -1271,16 +1270,16 @@ function boardHTML(c){
   } else if(bare){
     note = `<p class="note">Only the three builds below have published items; ${c.from==="Mobalytics"?"Mobalytics":"no source"} puts no items on the other ${bare} unit${bare>1?"s":""} on this board, so those hexes stay bare.</p>`;
   }
-  return `<div class="board" id="board">${out}</div>
-    <div class="cap" id="cap"><b>${esc(c.carry.replace(" (TD)",""))}</b> on the gold hex is the main carry · tap any hex for the unit and its items</div>
-    ${note}`;
+  return gridBoard(units, c.carry, `<b>${esc(c.carry.replace(" (TD)",""))}</b> on the gold hex is the main carry · tap any hex for the unit and its items`) + note;
 }
 
 function sizeBoard(){
-  const b = document.getElementById("board");
-  if(!b) return;
-  const w = b.clientWidth;
-  b.style.setProperty("--hw", Math.floor((w - 2) / 7.5) + "px");
+  const boards = document.querySelectorAll(".board");
+  for(let i=0;i<boards.length;i++){
+    const b = boards[i];
+    const w = b.clientWidth;
+    if(w > 0) b.style.setProperty("--hw", Math.floor((w - 2) / 7.5) + "px");
+  }
 }
 
 function fitDetail(){
@@ -1292,7 +1291,10 @@ function fitDetail(){
 function peek(el){
   const name = el.dataset.u, carry = el.dataset.c === "1";
   const its = (el.dataset.i||"").split("|").filter(Boolean);
-  document.getElementById("cap").innerHTML = `<b>${esc(name)}</b>${carry?" · main carry":""}${its.length?" · "+its.map(esc).join(", "):" · no published items"}`;
+  const wrap = el.closest ? el.closest(".bwrap") : null;
+  const cap = wrap ? wrap.querySelector(".cap") : document.getElementById("cap");
+  if(!cap) return;
+  cap.innerHTML = `<b>${esc(name)}</b>${carry?" · main carry":""}${its.length?" · "+its.map(esc).join(", "):" · no published items"}`;
 }
 
 function openComp(i){ location.hash = "c/"+i; }

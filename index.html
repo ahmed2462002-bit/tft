@@ -126,8 +126,8 @@
   #q{margin-bottom:var(--s3)}
 
   /* ---------- comp rows ---------- */
-  .row{display:grid; grid-template-columns:40px minmax(0,1fr) 22px 44px; align-items:center;
-    column-gap:8px; width:100%; height:76px; text-align:left; box-sizing:border-box;
+  .row{display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center;
+    column-gap:10px; width:100%; height:76px; text-align:left; box-sizing:border-box;
     background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
     border:1px solid var(--line); border-radius:var(--r-3);
     padding:0 10px; margin-bottom:var(--s2); color:var(--ink); font:inherit;
@@ -973,9 +973,9 @@ h2::after{content:""; flex:1; height:1px;
     .row{grid-template-columns:34px minmax(0,1fr) auto; height:68px; padding:0 9px; column-gap:8px}
     .row .face{width:34px; height:34px}
     .row .nm b{font-size:12px}
-    .row .meta{grid-template-columns:66px 11px; column-gap:4px; font-size:9.5px}
+    .row .meta{grid-template-columns:56px 11px minmax(0,1fr) 20px; column-gap:3px; font-size:9px}
     .row .meta .tx{display:none}
-    .row .stat{width:46px; height:30px}
+    .row .stat{width:44px; height:30px}
     .row .stat b{font-size:16px}
   }
 
@@ -1024,7 +1024,7 @@ h2::after{content:""; flex:1; height:1px;
   .plantr .trr{display:flex; gap:7px; font-size:10px; color:var(--faint); font-variant-numeric:tabular-nums}
   .plantr .trr b{color:var(--acc-ink); font-weight:700}
   .plantr .trr i{font-style:normal}
-  .plantr .trrow.near .trr i.next{color:var(--acc)}
+  .plantr .trr i.next{color:var(--acc); opacity:.85}
   .planpick{margin:var(--s3) 0 0}
   .pickgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:7px; margin-top:var(--s2)}
   .pickc{display:flex; flex-direction:column; align-items:center; gap:4px; padding:7px 4px 6px; min-width:0;

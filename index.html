@@ -702,6 +702,27 @@ main{padding-bottom:var(--s6)}
   .ore .ostep{display:block;margin-top:6px}
   .ore .ostep b{display:block;font-size:13px;font-weight:600}
   .ore .ostep em{display:block;font-size:12px;color:var(--dim);font-style:normal;line-height:1.35}
+  .icard{position:fixed;inset:0;background:rgba(4,7,11,.82);display:none;align-items:flex-end;justify-content:center;z-index:120}
+  .icard.on{display:flex}
+  .icard .isheet{position:relative;width:100%;max-width:520px;max-height:82vh;overflow:auto;background:#111821;border:1px solid var(--line);border-radius:16px 16px 0 0;padding:16px 16px 26px;box-shadow:0 -12px 40px rgba(0,0,0,.6)}
+  .icard .ix{position:absolute;top:8px;right:10px;background:transparent;border:0;color:var(--dim);font-size:26px;line-height:1;padding:6px 10px}
+  .ichead{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+  .ichead h3{margin:0;font-size:18px}
+  .icface{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+  .icsm{width:16px;height:16px;border-radius:3px;vertical-align:-3px;object-fit:cover}
+  .icsub{margin:2px 0 0;font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .icchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .icchip img{width:13px;height:13px;border-radius:3px}
+  .icline{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--txt)}
+  .icline b{color:var(--acc)}
+  .iclab{margin:14px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e0b25f;font-weight:700}
+  .icstats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .icstats div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-width:78px}
+  .icstats b{display:block;font-size:14px}
+  .icstats em{font-size:10px;color:var(--dim);font-style:normal;text-transform:uppercase;letter-spacing:.05em}
+  .iccomp{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;margin:0 0 6px;font:inherit;font-size:13px}
+  .iccomp em{display:block;font-size:11px;color:var(--dim);font-style:normal;margin-top:2px}
+  .icfine{margin:12px 0 0;font-size:11px;color:var(--faint);line-height:1.45}
   .noart{display:inline-flex;align-items:center;justify-content:center;font-size:9px;line-height:1.05;text-align:center;padding:1px;color:var(--dim);background:#1b222c;border:1px dashed var(--line);border-radius:4px;overflow:hidden}
   .tric{width:13px;height:13px;margin-right:4px;vertical-align:-2px;border-radius:3px;object-fit:cover}
   .ctrsrc{margin:0 0 8px;font-size:12px;color:var(--dim)}
@@ -1442,7 +1463,7 @@ function gridBoard(units, carry, capText){
       if(u){
         const n = u[0], its = (u[1]||[]).filter(Boolean);
         const isCarry = n === carry;
-        out += `<div class="hex${isCarry?" carry":""}${its.length?" hasitems":""}" onclick="peek(this)" data-u="${esc(n)}" data-c="${isCarry?1:0}" data-i="${esc(its.join("|"))}">
+        out += `<div class="hex${isCarry?" carry":""}${its.length?" hasitems":""}" onclick="peek(this)" data-info="unit:${esc(n)}" data-u="${esc(n)}" data-c="${isCarry?1:0}" data-i="${esc(its.join("|"))}">
           <span class="hx"></span><span class="pic">${artU(n)}</span>
           ${its.length?`<span class="items">${its.slice(0,3).map(it=>artI(it)).join("")}</span>`:""}
         </div>`;
@@ -1508,8 +1529,8 @@ function renderDetail(i){
   const builds = c.builds.map(([role,u,its])=>`
     <div class="build">
       <div class="role">${esc(role)}</div>
-      <div class="bunit"><img src="${iconU(u)}" alt=""><span>${esc(u.replace(" (TD)",""))}</span></div>
-      <div class="its">${its.map(it=>`<span class="it"><img src="${iconI(it)}" alt=""><em>${esc(it)}</em></span>`).join("")}</div>
+      <div class="bunit" data-info="unit:${esc(u.replace(" (TD)",""))}"><img src="${iconU(u)}" alt=""><span>${esc(u.replace(" (TD)",""))}</span></div>
+      <div class="its">${its.map(it=>`<span class="it" data-info="item:${esc(it)}"><img src="${iconI(it)}" alt=""><em>${esc(it)}</em></span>`).join("")}</div>
     </div>`).join("");
 
   document.getElementById("detail").innerHTML = `
@@ -1885,7 +1906,7 @@ function renderLeveling(){
     </button>`;
   }).join("");
   const econ = AUGS.filter(a=>a[4]).map(a=>`<div class="arow">
-      <img class="aicon sm rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" loading="lazy">
+      <img class="aicon sm rar-${a[1]}" src="${AUGICON[a[0]]||""}" alt="" data-info="aug:${esc(a[0])}" loading="lazy">
       <span class="tier ${a[2]}">${a[2]}</span>
       <span class="ab"><b>${esc(a[0])}</b><em>${RAR[a[1]]} · ${augInline(a[4])}</em></span>
     </div>`).join("");
@@ -2037,7 +2058,7 @@ function traitsRowHTML(c){
   const chips = shown.map(t=>{
     const ic = (D.icons.t && D.icons.t[t.n]) || "";
     const on = !!t.a;
-    return `<span class="tchip${on?" on":" off"}">${artT(t.n)}<b>${t.c}</b> ${esc(t.n)}</span>`;
+    return `<span class="tchip${on?" on":" off"}" data-info="trait:${esc(t.n)}">${artT(t.n)}<b>${t.c}</b> ${esc(t.n)}</span>`;
   }).join("");
   return `<div class="trwrap"><p class="trlab">Traits on this board</p><div class="trrow">${chips}</div></div>`;
 }
@@ -2626,7 +2647,7 @@ function renderOfferList(){
     if(q && a[0].toLowerCase().indexOf(q) < 0) continue;
     var sel = offerSel.indexOf(a[0]) >= 0;
     out += '<button class="oitem' + (sel?' sel':'') + '" onclick="toggleOfferIdx(' + i + ')">'
-      + '<img class="aicon sm rar-' + a[1] + '" src="' + (AUGICON[a[0]]||'') + '" alt="" loading="lazy">'
+      + '<img class="aicon sm rar-' + a[1] + '" src="' + (AUGICON[a[0]]||'') + '" alt="" data-info="aug:' + esc(a[0]) + '" loading="lazy">'
       + '<span>' + esc(a[0]) + '</span><span class="on">' + (sel?'picked':'') + '</span></button>';
     if(out.length > 24000) break;
   }
@@ -2703,6 +2724,118 @@ function renderOfferRes(){ renderOfferResStage(); }
 </script>
 
 <script>
+
+/* ================= info cards =================
+   Tap a champion, item, augment or trait anywhere and its own data opens on top of
+   the page you are on. Every field comes from Riot's published data this page already
+   carries; a field the data does not have is left out, never estimated. */
+var INFO_OPEN = null;
+function infoEsc(s){ return esc(String(s == null ? "" : s)); }
+function compsWantingAug(n){
+  var out = [];
+  Object.keys(COMP_FIT).forEach(function(k){
+    COMP_FIT[k].augs.forEach(function(a, ix){ if(a.n === n) out.push({i:+k, ix:ix}); });
+  });
+  out.sort(function(a,b){ return a.ix - b.ix; });
+  return out;
+}
+function compsRunningTrait(n){
+  var out = [];
+  D.comps.forEach(function(c,i){ (c.tr||[]).forEach(function(t){ if(t.n === n && (t.a || t.c >= 2)) out.push({i:i, c:t.c, a:!!t.a}); }); });
+  return out;
+}
+function infoBody(kind, name){
+  if(kind === "unit"){
+    var c = (D.champs||{})[name];
+    if(!c) return null;
+    var tr = (c.t||[]).map(function(t){ return `<span class="icchip">${artT(t)}${infoEsc(t)}</span>`; }).join("");
+    var st = c.s || {};
+    var stats = [];
+    if(st.avg) stats.push(["Average placement", st.avg]);
+    if(st.top4) stats.push(["Top 4 rate", st.top4]);
+    if(st.play) stats.push(["Pick rate", st.play]);
+    if(st.win) stats.push(["Win rate", st.win]);
+    var ab = c.ab || {};
+    var best = (c.bi && c.bi.length) ? `<p class="icline"><b>Best items</b> ${c.bi.map(function(x){ return artI(x,"icsm") + " " + infoEsc(x); }).join(" · ")}</p>` : "";
+    return `<div class="ichead">${artU(name,"icface")}<div><h3>${infoEsc(name)}</h3>
+        <p class="icsub">${c.cost ? infoEsc(c.cost) + "-cost" : ""}${c.cost && tr ? " · " : ""}${tr}</p></div></div>
+      ${ab.text ? `<p class="icline"><b>${infoEsc(ab.name || "Ability")}</b> ${infoEsc(ab.text)}</p>` : ""}
+      ${stats.length ? `<div class="icstats">${stats.map(function(s){ return `<div><b>${infoEsc(s[1])}</b><em>${infoEsc(s[0])}</em></div>`; }).join("")}</div>` : ""}
+      ${best}
+      <p class="icfine">Ability and cost: Riot's published data, patch ${infoEsc(PATCH.id)}. ${stats.length ? "Placement numbers: MetaTFT, read " + infoEsc(PATCH.date) + "." : "No placement numbers are published for this champion here."}</p>`;
+  }
+  if(kind === "item"){
+    var it = (D.items||{})[name];
+    if(!it) return null;
+    var stl = (it.st||[]).map(function(s){ return `<div><b>${infoEsc(s[1])}</b><em>${infoEsc(s[0])}</em></div>`; }).join("");
+    var rec = (it.rec && it.rec.length) ? `<p class="icline"><b>Builds from</b> ${it.rec.map(function(x){ return artI(x,"icsm") + " " + infoEsc(x); }).join(" + ")}</p>` : "";
+    return `<div class="ichead">${artI(name,"icface")}<div><h3>${infoEsc(name)}</h3><p class="icsub">${infoEsc(it.k || "")}</p></div></div>
+      ${it.d ? `<p class="icline">${infoEsc(it.d)}</p>` : ""}
+      ${stl ? `<div class="icstats">${stl}</div>` : ""}
+      ${rec}
+      <p class="icfine">Item text and stats: Riot's published data, patch ${infoEsc(PATCH.id)}.</p>`;
+  }
+  if(kind === "aug"){
+    var a = null;
+    for(var i=0;i<AUGS.length;i++) if(AUGS[i][0] === name){ a = AUGS[i]; break; }
+    if(!a) return null;
+    var arch = (typeof AUGARCH !== "undefined" && AUGARCH[name]) || null;
+    var want = compsWantingAug(name);
+    var where = want.length
+      ? want.slice(0,5).map(function(w){ return `<button class="iccomp" onclick="infoGoComp(${w.i})">${infoEsc(D.comps[w.i].name)}<em>${w.ix === 0 ? "their first pick" : "#" + (w.ix+1) + " in their list"}</em></button>`; }).join("")
+      : `<p class="icline">No comp in this app lists this augment.</p>`;
+    return `<div class="ichead">${artA(name,"icface")}<div><h3>${infoEsc(name)}</h3>
+        <p class="icsub">${infoEsc(RAR[a[1]] || a[1])} · tier ${infoEsc(a[2])}${arch ? " · " + infoEsc(arch) : ""}</p></div></div>
+      ${a[3] ? `<p class="icline">${infoEsc(a[3])}</p>` : ""}
+      <p class="iclab">Where it is wanted</p>${where}
+      <p class="icfine">Text: Riot's published augment text, patch ${infoEsc(PATCH.id)}. Category and the comp list: this app's own read of that text and each comp's published augment list.</p>`;
+  }
+  if(kind === "trait"){
+    var t = (D.tr||{})[name];
+    var bps = t && t.bps ? t.bps : null;
+    var rows = bps ? bps.map(function(b){ return `<div><b>${infoEsc(b.n)}</b><em>${b.avg ? "avg " + infoEsc(b.avg) : "no average published"}</em></div>`; }).join("") : "";
+    var run = compsRunningTrait(name);
+    var list = run.length ? run.slice(0,5).map(function(r){ return `<button class="iccomp" onclick="infoGoComp(${r.i})">${infoEsc(D.comps[r.i].name)}<em>${r.a ? "active" : r.c + " on the board"}</em></button>`; }).join("") : `<p class="icline">No comp in this app runs this trait.</p>`;
+    return `<div class="ichead">${artT(name,"icface")}<div><h3>${infoEsc(name)}</h3><p class="icsub">trait</p></div></div>
+      ${rows ? `<p class="iclab">Breakpoints</p><div class="icstats">${rows}</div>` : `<p class="icline">No breakpoint numbers are published for this trait here.</p>`}
+      <p class="iclab">Comps running it</p>${list}
+      <p class="icfine">Breakpoint averages: MetaTFT, read ${infoEsc(PATCH.date)}. Riot publishes the trait text, not a per-breakpoint average.</p>`;
+  }
+  return null;
+}
+function infoOpen(kind, name){
+  var body = infoBody(kind, name);
+  if(!body) return;
+  var el = document.getElementById("infocard");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "infocard";
+    el.className = "icard";
+    el.innerHTML = '<div class="isheet" role="dialog" aria-modal="true"><button class="ix" aria-label="Close" onclick="infoClose()">\u00d7</button><div id="icbody"></div></div>';
+    el.addEventListener("click", function(e){ if(e.target === el) infoClose(); });
+    document.body.appendChild(el);
+  }
+  document.getElementById("icbody").innerHTML = body;
+  el.classList.add("on");
+  INFO_OPEN = kind + ":" + name;
+}
+function infoClose(){
+  var el = document.getElementById("infocard");
+  if(el) el.classList.remove("on");
+  INFO_OPEN = null;
+}
+function infoGoComp(i){ infoClose(); closeOffer(); location.hash = "#c/" + i; }
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-info]") : null;
+  if(!t) return;
+  var v = t.getAttribute("data-info") || "";
+  var p = v.indexOf(":");
+  if(p < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  infoOpen(v.slice(0, p), v.slice(p + 1));
+}, true);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") infoClose(); });
+
 /* ================= 9.7: your games (local, post-match only) ================= */
 /* Every scanned final board is saved on the device. Nothing here reads a running
    match: the data comes from the screenshot he picks after the game, in My board. */
